@@ -30,6 +30,98 @@ function CartIcon() {
   )
 }
 
+function ServiciosMenu({ active }: { active: boolean }) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const close = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false) }
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false) }
+    document.addEventListener("mousedown", close)
+    document.addEventListener("keydown", esc)
+    return () => { document.removeEventListener("mousedown", close); document.removeEventListener("keydown", esc) }
+  }, [open])
+
+  return (
+    <div ref={ref} className="ck-dd" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+      <Link
+        href="/servicios"
+        className="ck-navlink ck-dd-btn"
+        aria-current={active ? "page" : undefined}
+        aria-expanded={open}
+        aria-haspopup="true"
+        onFocus={() => setOpen(true)}
+      >
+        Servicios
+        <svg aria-hidden="true" viewBox="0 0 24 24" width={14} height={14} fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" style={{ transition: "transform .2s", transform: open ? "rotate(180deg)" : "none" }}><path d="M6 9l6 6 6-6" /></svg>
+      </Link>
+      {open && (
+        <div className="ck-dd-panel" style={{ minWidth: 280 }}>
+
+          {/* SEO */}
+          <span className="ck-mono" style={{ fontSize: 11, color: "#5A6178", padding: "4px 12px" }}>SEO</span>
+          <Link href="/servicios/seo" className="ck-dd-item" onClick={() => setOpen(false)}>
+            <span className="ck-dd-icon" aria-hidden="true" style={{ background: "#D6EBFF" }}>
+              <svg viewBox="0 0 24 24" width={22} height={22} fill="none" stroke="#010E25" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="7" /><path d="M21 21l-3.5-3.5" /></svg>
+            </span>
+            <span style={{ display: "flex", flexDirection: "column", gap: 2, lineHeight: 1.3 }}>
+              <span style={{ fontWeight: 600, fontSize: 15 }}>SEO</span>
+              <span style={{ fontSize: 13, color: "#5A6178" }}>Posiciónate donde buscan tus clientes</span>
+            </span>
+          </Link>
+          <Link href="/servicios/local-seo" className="ck-dd-item" onClick={() => setOpen(false)}>
+            <span className="ck-dd-icon" aria-hidden="true" style={{ background: "#D6EBFF" }}>
+              <svg viewBox="0 0 24 24" width={22} height={22} fill="none" stroke="#010E25" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" /><circle cx="12" cy="9" r="2.5" /></svg>
+            </span>
+            <span style={{ display: "flex", flexDirection: "column", gap: 2, lineHeight: 1.3 }}>
+              <span style={{ fontWeight: 600, fontSize: 15 }}>SEO Local</span>
+              <span style={{ fontSize: 13, color: "#5A6178" }}>Domina los resultados en tu ciudad</span>
+            </span>
+          </Link>
+
+          <div style={{ height: 1, background: "rgba(1,14,37,.1)", margin: "4px 0" }} />
+
+          {/* Publicidad */}
+          <span className="ck-mono" style={{ fontSize: 11, color: "#5A6178", padding: "4px 12px" }}>PUBLICIDAD</span>
+          <Link href="/servicios/meta-ads" className="ck-dd-item" onClick={() => setOpen(false)}>
+            <span className="ck-dd-icon" aria-hidden="true" style={{ background: "#FFDCC7" }}>
+              <svg viewBox="0 0 24 24" width={22} height={22} fill="none" stroke="#010E25" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" /></svg>
+            </span>
+            <span style={{ display: "flex", flexDirection: "column", gap: 2, lineHeight: 1.3 }}>
+              <span style={{ fontWeight: 600, fontSize: 15 }}>Meta Ads</span>
+              <span style={{ fontSize: 13, color: "#5A6178" }}>Facebook e Instagram con resultados</span>
+            </span>
+          </Link>
+          <Link href="/servicios/google-ads" className="ck-dd-item" onClick={() => setOpen(false)}>
+            <span className="ck-dd-icon" aria-hidden="true" style={{ background: "#FFDCC7" }}>
+              <svg viewBox="0 0 24 24" width={22} height={22} fill="none" stroke="#010E25" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 8v4l3 3" /></svg>
+            </span>
+            <span style={{ display: "flex", flexDirection: "column", gap: 2, lineHeight: 1.3 }}>
+              <span style={{ fontWeight: 600, fontSize: 15 }}>Google Ads</span>
+              <span style={{ fontSize: 13, color: "#5A6178" }}>Captura búsquedas de alta intención</span>
+            </span>
+          </Link>
+          <Link href="/servicios/configuracion-api-de-conversiones" className="ck-dd-item" onClick={() => setOpen(false)}>
+            <span className="ck-dd-icon" aria-hidden="true" style={{ background: "#FFDCC7" }}>
+              <svg viewBox="0 0 24 24" width={22} height={22} fill="none" stroke="#010E25" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM17.5 14v7M14 17.5h7" /></svg>
+            </span>
+            <span style={{ display: "flex", flexDirection: "column", gap: 2, lineHeight: 1.3 }}>
+              <span style={{ fontWeight: 600, fontSize: 15 }}>API de conversiones</span>
+              <span style={{ fontSize: 13, color: "#5A6178" }}>Mide cada venta con precisión</span>
+            </span>
+          </Link>
+
+          <div style={{ height: 1, background: "rgba(1,14,37,.1)", margin: "4px 0" }} />
+          <Link href="/servicios" className="ck-dd-item ck-dd-sub" onClick={() => setOpen(false)}>
+            Ver todos los servicios <span className="ck-arrow">→</span>
+          </Link>
+        </div>
+      )}
+    </div>
+  )
+}
+
 /** "Apps" lleva a /apps; al pasar el cursor (o con el teclado) despliega SyncLead. */
 function AppsMenu({ active }: { active: boolean }) {
   const [open, setOpen] = useState(false)
@@ -214,6 +306,8 @@ export function Navbar({ active }: NavbarProps) {
               <AppsMenu key={l.key} active={active === "apps"} />
             ) : l.key === "crm-whatsapp" ? (
               <WhatsappCrmMenu key={l.key} active={active === "crm-whatsapp"} />
+            ) : l.key === "services" ? (
+              <ServiciosMenu key={l.key} active={active === "services"} />
             ) : (
               <Link key={l.key} href={l.href} className="ck-navlink" aria-current={active === l.key ? "page" : undefined}>
                 {l.label}
@@ -253,6 +347,15 @@ export function Navbar({ active }: NavbarProps) {
                 <Link href={l.href} className="ck-navlink" aria-current={active === l.key ? "page" : undefined} onClick={() => setOpen(false)}>
                   {l.label}
                 </Link>
+                {l.key === "services" && (
+                  <>
+                    <Link href="/servicios/seo" className="ck-navlink" style={{ fontSize: 16, paddingLeft: 32 }} onClick={() => setOpen(false)}>↳ SEO</Link>
+                    <Link href="/servicios/local-seo" className="ck-navlink" style={{ fontSize: 16, paddingLeft: 32 }} onClick={() => setOpen(false)}>↳ SEO Local</Link>
+                    <Link href="/servicios/meta-ads" className="ck-navlink" style={{ fontSize: 16, paddingLeft: 32 }} onClick={() => setOpen(false)}>↳ Meta Ads</Link>
+                    <Link href="/servicios/google-ads" className="ck-navlink" style={{ fontSize: 16, paddingLeft: 32 }} onClick={() => setOpen(false)}>↳ Google Ads</Link>
+                    <Link href="/servicios/configuracion-api-de-conversiones" className="ck-navlink" style={{ fontSize: 16, paddingLeft: 32 }} onClick={() => setOpen(false)}>↳ API de conversiones</Link>
+                  </>
+                )}
                 {l.key === "apps" && (
                   <Link href="/apps/synclead" className="ck-navlink" style={{ fontSize: 18, paddingLeft: 32, display: "flex", alignItems: "center", gap: 10 }} onClick={() => setOpen(false)}>
                     ↳ SyncLead <span className="ck-mono" style={{ fontSize: 11, background: "#FE5C02", borderRadius: 6, padding: "2px 7px" }}>CRM</span>

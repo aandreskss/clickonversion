@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { POSTS, formatDate, type BlogCategory } from "@/data/blog"
+import { POSTS, formatDate, isSpanish, type BlogCategory } from "@/data/blog"
 
 const CATS: ("all" | BlogCategory)[] = ["all", "SEO", "ADS", "IA", "CHAT", "DEV", "TRACKING"]
 
@@ -10,7 +10,7 @@ export function BlogList() {
   const [cat, setCat] = useState<"all" | BlogCategory>("all")
   const [q, setQ] = useState("")
   const query = q.trim().toLowerCase()
-  const list = POSTS.filter((p) => (cat === "all" || p.cat === cat) && (!query || (p.title + " " + p.excerpt).toLowerCase().includes(query)))
+  const list = POSTS.filter((p) => isSpanish(p) && (cat === "all" || p.cat === cat) && (!query || (p.title + " " + p.excerpt).toLowerCase().includes(query)))
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>

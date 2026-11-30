@@ -3,7 +3,7 @@ import Link from "next/link"
 import { MarketingLayout } from "@/components/marketing/marketing-layout"
 import { BlogList } from "@/components/brand/blog-list"
 import { ResourcesNewsletterForm } from "@/components/marketing/resources-newsletter-form"
-import { POSTS, formatDate } from "@/data/blog"
+import { POSTS, formatDate, isSpanish } from "@/data/blog"
 
 export const metadata: Metadata = {
   title: "Blog de marketing digital: SEO, Ads, IA y WhatsApp explicados en cristiano",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 }
 
 export default function BlogPage() {
-  const featured = POSTS.find((p) => p.published)
+  const featured = POSTS.find((p) => p.published && isSpanish(p))
   return (
     <MarketingLayout active="blog" whatsapp={{ message: "¿Buscas algo que no está en el blog? Pregúntanos: te respondemos nosotros, no un bot.", replies: ["Tengo una pregunta de SEO", "Tengo una pregunta de anuncios", "Tengo una pregunta del píxel"] }}>
       <section className="ck-dots" style={{ padding: "56px 0 48px" }}>

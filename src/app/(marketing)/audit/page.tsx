@@ -7,6 +7,8 @@ export const metadata: Metadata = {
   description:
     "Find out where your website and marketing system are losing customers. Request your free Growth Audit — we review search visibility, conversion path, paid acquisition, follow-up, and tracking.",
   alternates: { canonical: "https://www.clickonversion.com/audit" },
+  // Legacy English audit page — kept live for existing links but out of search results.
+  robots: { index: false, follow: true },
   openGraph: {
     title: "Free Growth Audit | ClicKonversion",
     description: "We review your SEO, ads, conversion path, follow-up and tracking. No strings attached.",

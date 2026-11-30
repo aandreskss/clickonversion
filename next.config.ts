@@ -54,6 +54,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/services",          destination: "/servicios",          permanent: true },
       { source: "/services/:path*",   destination: "/servicios/:path*",   permanent: true },
+      // Thin/legacy pages consolidated into their real equivalents.
+      { source: "/resources",         destination: "/blog",               permanent: true },
+      { source: "/catalog",           destination: "/pricing",            permanent: true },
     ];
   },
 

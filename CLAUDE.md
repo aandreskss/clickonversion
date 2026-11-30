@@ -237,6 +237,7 @@ Cada página emite JSON-LD `Service` + `FAQPage` + `BreadcrumbList`. Mobile: car
   - `ServiceContent.seoTitle` opcional: reemplaza el `<title>` cuando "name — tagline" pasa de ~60 caracteres
 - **Cluster de medición (2026-11-30):** 4 artículos nuevos `[TRACKING]` enlazados a `/servicios/configuracion-api-de-conversiones`: `conversiones-offline-meta`, `api-conversiones-shopify-woocommerce`, `conversiones-mejoradas-google-ads`, `meta-no-registra-conversiones`. Post `api-de-conversiones-meta` ampliado (3 formas de instalar, calidad de coincidencia, ventas fuera de la web) con `updated`.
   - Blog multilenguaje: `BlogPost.lang` (`"es"` por defecto | `"pt-BR"`), `translations` (hreflang) y `updated` (dateModified / lastmod). Posts no españoles se ocultan del índice y de "Sigue leyendo"; la plantilla usa el mapa `UI` por idioma. Primera traducción: `/blog/api-de-conversoes-meta` (pt-BR) — mantener sincronizada con la versión en español
+- **Limpieza de calidad (2026-11-30):** `/resources` (todo "Próximamente") → 308 a `/blog` y fuera del footer; `/catalog` (catálogo viejo duplicado) → 308 a `/pricing`; `/book` y `/audit` (legacy en inglés) con `noindex, follow` y fuera del sitemap. CTAs de `/servicios/[slug]` ya no van a `/audit`: hero "Cotizar por WhatsApp" + "Ver planes y precios" (`#planes`), botón "Comenzar" de cada plan abre WhatsApp con el plan, y `homepage-cta.tsx` lleva a WhatsApp y `/pricing`
 - **Rediseño páginas de servicio `/servicios/[slug]` (2026-11-26):** Template reescrito completo al brand v4 (`ck-*`). Antes: fondo negro `#010E25`, clases Tailwind dark, `container-wide`. Ahora: fondo crema, `ck-wrap`/`ck-section`/`ck-btn`/`ck-plan`/`ck-tag`/`ck-check`. Tags de color por categoría: `[SEO]` sky `#D6EBFF`, `[IA]` lavanda `#E4DEFF`, `[ADS]` durazno `#FFDCC7`. Sección proceso en navy para contraste. Las 3 páginas CRM estáticas (callbell/kommo/manychat) **no se modificaron**. Mapa de accent en `ACCENT` record al tope del archivo.
 
 ---
@@ -733,9 +734,9 @@ SyncLeadPreview → CTA Lime
 | `/about/arnaldo` | ✅ | CV Arnaldo Casadiego |
 | `/about/yoli` | ✅ | CV Yolimar Padrón |
 | `/about/abisai` | ✅ | CV Abisai Pérez |
-| `/resources` | ✅ | Recursos descargables |
+| `/resources` | ↪ 308 | Redirige a `/blog` |
 | `/checkout` | ❌ noindex | Checkout |
-| `/audit` | ✅ | 2-column layout with value props |
+| `/audit` | ❌ noindex, follow | Legacy en inglés, fuera del sitemap |
 | `/privacy` | ❌ noindex, follow | Fuera del sitemap |
 | `/terms` | ❌ noindex, follow | Fuera del sitemap |
 | `/cleaning` | ❌ noindex | Outbound landing |

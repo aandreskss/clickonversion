@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { ArrowRight, Calendar } from "lucide-react"
+import { waLink } from "@/lib/whatsapp"
 
 export function HomepageCta() {
   return (
@@ -41,25 +42,27 @@ export function HomepageCta() {
           </h2>
 
           <p className="relative text-[#7A8799] text-lg max-w-xl mx-auto mb-10">
-            Empieza con una auditoría gratuita. Revisamos cómo apareces en Google, tu cuenta de Meta Ads,
+            Escríbenos y te hacemos una revisión gratuita. Vemos cómo apareces en Google, tu cuenta de Meta Ads,
             tu WhatsApp y tus automatizaciones, y te entregamos un plan de acción priorizado
             para tu negocio.
           </p>
 
           <div className="relative flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/audit"
+            <a
+              href={waLink("Hola, quiero una revisión gratuita de mi marketing")}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-8 py-4 bg-[#FE5C02] text-white font-semibold rounded-xl hover:bg-[#C94400] transition-all duration-150 active:scale-[0.98] text-base shadow-lg shadow-[#FE5C02]/25"
             >
-              Pedir auditoría gratuita
+              Pedir revisión gratuita
               <ArrowRight size={18} />
-            </Link>
+            </a>
             <Link
-              href="/audit"
+              href="/pricing"
               className="inline-flex items-center gap-2 px-8 py-4 text-[#A8B3C0] font-semibold rounded-xl border border-white/10 hover:text-white hover:border-white/20 hover:bg-white/5 transition-all duration-150 text-base"
             >
               <Calendar size={16} />
-              Agendar una llamada
+              Ver precios y paquetes
             </Link>
           </div>
 

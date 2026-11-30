@@ -170,18 +170,18 @@ export default async function ServiceSlugPage({ params }: Props) {
 
             {/* CTAs */}
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12, paddingTop: 4 }}>
-              <Link
-                className="ck-btn ck-btn-primary"
-                href="/audit"
-                style={{ fontSize: 15, padding: "14px 28px" }}
-              >
-                Auditoría gratuita →
-              </Link>
               <a
-                className="ck-btn"
-                href={waLink(`Hola, quiero saber más sobre ${content.name}`)}
+                className="ck-btn ck-btn-primary"
+                href={waLink(`Hola, quiero cotizar ${content.name}`)}
                 target="_blank"
                 rel="noopener noreferrer"
+                style={{ fontSize: 15, padding: "14px 28px" }}
+              >
+                Cotizar por WhatsApp →
+              </a>
+              <a
+                className="ck-btn"
+                href="#planes"
                 style={{
                   color: "#fff",
                   border: "1.5px solid rgba(255,255,255,0.2)",
@@ -191,7 +191,7 @@ export default async function ServiceSlugPage({ params }: Props) {
                   padding: "14px 28px",
                 }}
               >
-                Escríbenos por WhatsApp
+                Ver planes y precios ↓
               </a>
             </div>
           </div>
@@ -314,7 +314,7 @@ export default async function ServiceSlugPage({ params }: Props) {
         </section>
 
         {/* ── PLANES ── */}
-        <section style={{ padding: "88px 0", background: "var(--ck-cream)" }}>
+        <section id="planes" style={{ padding: "88px 0", background: "var(--ck-cream)", scrollMarginTop: 90 }}>
           <div className="ck-wrap" style={{ display: "flex", flexDirection: "column", gap: 52 }}>
             <div style={{ maxWidth: 480 }}>
               <span className="ck-eyebrow" style={{ color: acc.text, marginBottom: 16, display: "block" }}>Precios</span>
@@ -369,9 +369,11 @@ export default async function ServiceSlugPage({ params }: Props) {
                     ))}
                   </ul>
 
-                  <Link
+                  <a
                     className={idx === 0 ? "ck-btn ck-btn-primary" : "ck-btn"}
-                    href="/audit"
+                    href={waLink(`Hola, me interesa el plan ${plan.name} de ${content.name}`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     style={
                       idx !== 0
                         ? { border: "1.5px solid var(--ck-navy)", color: "var(--ck-navy)", background: "transparent", display: "block", textAlign: "center" }
@@ -379,7 +381,7 @@ export default async function ServiceSlugPage({ params }: Props) {
                     }
                   >
                     Comenzar
-                  </Link>
+                  </a>
                 </div>
               ))}
             </div>

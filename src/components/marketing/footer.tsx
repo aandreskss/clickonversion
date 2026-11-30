@@ -22,7 +22,6 @@ const COLS = [
       { href: "/pricing", label: "Precios" },
       { href: "/apps", label: "Apps · SyncLead" },
       { href: "/blog", label: "Blog" },
-      { href: "/resources", label: "Recursos" },
     ],
   },
 ]

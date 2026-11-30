@@ -120,7 +120,7 @@ export function LandingPageOPaginaWeb() {
           <h3 style={{ margin: 0, fontSize: 28, color: "#fff" }}>La diseñamos y construimos orientada a resultados, no a solo verse bien.</h3>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-          <Link className="ck-btn ck-btn-primary on-dark" href="/audit">Pide una auditoría ↗</Link>
+          <Link className="ck-btn ck-btn-primary on-dark" href="/servicios#dev">Ver el servicio ↗</Link>
           <a className="ck-btn ck-btn-wa" href={waLink("Hola, necesito una landing page que convierta para mi campaña")} target="_blank" rel="noopener noreferrer"><span className="ck-dot" />Preguntar</a>
         </div>
       </div>

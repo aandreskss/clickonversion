@@ -6,6 +6,8 @@ import { MarketingLayout } from "@/components/marketing/marketing-layout"
 export const metadata: Metadata = {
   title: "Book a Session",
   description: "Schedule a free growth audit, advisory session, or project check-in with the ClicKonversion team.",
+  // Booking utility page (English, legacy): keep it out of search results.
+  robots: { index: false, follow: true },
 }
 
 export default function BookPage({

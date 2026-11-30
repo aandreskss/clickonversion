@@ -20,8 +20,6 @@ export default function robots(): MetadataRoute.Robots {
           "/about/arnaldo",
           "/blog",
           "/blog/",
-          "/audit",
-          "/resources",
         ],
         // /app, /admin, /portal and /login are NOT disallowed on purpose: they send
         // noindex (metadata + X-Robots-Tag). A robots.txt block would stop Google from

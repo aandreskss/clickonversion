@@ -55,21 +55,52 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": ["Organization", "ProfessionalService"],
       "@id": `${siteUrl}/#organization`,
       name: "ClicKonversion",
       url: siteUrl,
+      description: "Agencia de marketing digital desde Valencia, Venezuela. Especializada en SEO, publicidad en Meta y Google Ads, y automatización con agentes de IA para WhatsApp. Ayudamos a negocios de Venezuela, LATAM y España a conseguir más clientes con sistemas de crecimiento que combinan visibilidad, anuncios e inteligencia artificial.",
       logo: { "@type": "ImageObject", url: `${siteUrl}/brand/clickonversion-logo-color.svg` },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Valencia",
+        addressRegion: "Carabobo",
+        addressCountry: "VE",
+      },
+      areaServed: [
+        { "@type": "Country", name: "Venezuela" },
+        { "@type": "Country", name: "Colombia" },
+        { "@type": "Country", name: "Mexico" },
+        { "@type": "Country", name: "Spain" },
+        { "@type": "Country", name: "United States" },
+      ],
+      serviceType: [
+        "SEO local", "SEO técnico", "Posicionamiento en Google",
+        "Meta Ads", "Google Ads", "TikTok Ads",
+        "Agentes de IA para WhatsApp", "Automatización de ventas con IA",
+        "WhatsApp Business API", "Configuración de píxel y conversiones",
+      ],
+      knowsAbout: [
+        "SEO local Venezuela", "SEO técnico", "Posicionamiento en Google Maps",
+        "Meta Ads LATAM", "Google Ads", "API de conversiones de Meta",
+        "Agentes de IA para WhatsApp", "Automatización con inteligencia artificial",
+        "WhatsApp Business Platform", "CRM para negocios",
+      ],
       founder: {
         "@type": "Person",
         name: "Arnaldo Casadiego",
+        url: `${siteUrl}/about/arnaldo`,
         sameAs: "https://www.linkedin.com/in/arnaldocasadiego/",
       },
       contactPoint: {
         "@type": "ContactPoint",
         email: "hello@clickonversion.com",
         contactType: "customer support",
+        availableLanguage: ["Spanish", "English"],
       },
+      sameAs: [
+        "https://www.linkedin.com/in/arnaldocasadiego/",
+      ],
     },
     {
       "@type": "WebSite",
@@ -84,47 +115,41 @@ const jsonLd = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "More Visibility. Better Leads. Smarter Growth. | ClicKonversion",
+    default: "ClicKonversion — Agencia de marketing digital para LATAM y el mundo",
     template: "%s | ClicKonversion",
   },
   description:
-    "ClicKonversion builds full-stack growth systems combining SEO, paid media, AI automation, and CRM — for ambitious businesses worldwide.",
+    "Agencia de marketing digital desde Venezuela. SEO local y técnico, Meta Ads y Google Ads, agentes de IA para WhatsApp. Atendemos Venezuela, LATAM y España.",
   keywords: [
-    "digital marketing agency",
-    "SEO services",
-    "Google Ads management",
-    "Meta Ads agency",
-    "AI automation",
-    "WhatsApp Business",
-    "lead generation",
-    "growth marketing",
-    "SyncLead CRM",
+    "agencia marketing digital Venezuela",
+    "SEO local Venezuela",
+    "Meta Ads LATAM",
+    "Google Ads Venezuela",
+    "agentes IA WhatsApp",
+    "automatización WhatsApp negocios",
+    "WhatsApp Business API",
+    "SEO técnico",
+    "marketing digital LATAM",
   ],
   authors: [{ name: "ClicKonversion" }],
   creator: "ClicKonversion",
   alternates: {
     canonical: siteUrl,
-    languages: {
-      "en": siteUrl,
-      "es": `${siteUrl}/es`,
-      "x-default": siteUrl,
-    },
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
-    alternateLocale: ["es_419"],
+    locale: "es_419",
     url: siteUrl,
     siteName: "ClicKonversion",
-    title: "More Visibility. Better Leads. Smarter Growth. | ClicKonversion",
+    title: "ClicKonversion — Agencia de marketing digital para LATAM y el mundo",
     description:
-      "Full-stack growth systems combining SEO, paid media, AI automation, and CRM — for ambitious businesses worldwide.",
-    images: [{ url: `${siteUrl}/opengraph-image`, width: 1200, height: 630, alt: "ClicKonversion — More Visibility. Better Leads. Smarter Growth." }],
+      "SEO, Meta Ads y Google Ads, agentes de IA para WhatsApp. Un equipo desde Venezuela que atiende LATAM y España. Hablas con nosotros, no con un ticket.",
+    images: [{ url: `${siteUrl}/opengraph-image`, width: 1200, height: 630, alt: "ClicKonversion — Agencia de marketing digital para LATAM" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "More Visibility. Better Leads. Smarter Growth. | ClicKonversion",
-    description: "Full-stack growth systems combining SEO, paid media, AI automation, and CRM.",
+    title: "ClicKonversion — Agencia de marketing digital para LATAM y el mundo",
+    description: "SEO, Meta Ads, Google Ads y agentes de IA para WhatsApp. Desde Venezuela para LATAM y España.",
     images: [`${siteUrl}/opengraph-image`],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
@@ -139,7 +164,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${outfit.variable} ${caveat.variable}`}>
+    <html lang="es" className={`${inter.variable} ${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${outfit.variable} ${caveat.variable}`}>
       <head>
         <script
           type="application/ld+json"

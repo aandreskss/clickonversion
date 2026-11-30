@@ -10,6 +10,8 @@ Build a growth operating system to help ClicKonversion acquire its first 3 clien
 
 Identidad visual v5 completa (ONV isotipo). SyncLead con suscripciones PayPal reales. CV de Arnaldo en `/about/arnaldo`. CV de Yoli en `/about/yoli` (diseño propio `yo-*`, poses con fondo transparente, SEO + JSON-LD Person). CV de Abisai en `/about/abisai` (diseño propio `ab-*`, hero marino oscuro, casos Meta Ads, SEO + JSON-LD Person). Tarjetas del equipo completas con datos y fotos reales. Audit de seguridad completo (Next.js 16.4.5, CSP, bcrypt, admin role check, JSON-LD sanitizado). SEO técnico completo (OG image dinámica, apple-icon, manifest PWA, sitemap, robots). i18n standards aplicados. Páginas de servicios en español con CTAs WhatsApp y sección de servicios relacionados. 3 páginas dedicadas CRM WhatsApp (Callbell, Kommo, Manychat) con diseño brand v4 y navbar "CRM WhatsApp" dropdown.
 
+**SEO Fase 1 completa (2026-11-26):** Estrategia 3 pilares implementada — SEO orgánico · Meta/Google Ads · Automatización IA WhatsApp. Homepage, servicios, navbar y sitemap reestructurados para que Google entienda el foco. 8 posts de blog publicados con internal linking a servicios. Deployed.
+
 ---
 
 ## Build Roadmap
@@ -116,7 +118,7 @@ Cada página emite JSON-LD `Service` + `FAQPage` + `BreadcrumbList`. Mobile: car
 |------|--------|
 | `/` | ✅ Rediseñada v4 |
 | `/services` | ✅ Rediseñada v4 con ServiceRows |
-| `/services/[slug]` | ✅ 19 servicios en español, CTAs WhatsApp, servicios relacionados |
+| `/services/[slug]` | ✅ Brand v4 (cream bg, ck-* classes). Tags color por categoría. Proceso en navy. Hero → Incluye → Proceso → Planes → FAQ → Relacionados |
 | `/services/callbell` | ✅ Página dedicada brand v4 (acento mint `#D3F2E3`) |
 | `/services/kommo` | ✅ Página dedicada brand v4 (acento lavanda `#E4DEFF`) |
 | `/services/manychat` | ✅ Página dedicada brand v4 (acento peach `#FFDCC7`) |
@@ -182,20 +184,23 @@ Cada página emite JSON-LD `Service` + `FAQPage` + `BreadcrumbList`. Mobile: car
 
 #### Contenido
 - Reseñas y casos de éxito reales
-- Artículos de blog reales en `src/data/blog.ts`
-- Más artículos para clusters no cubiertos: Google Ads, CRM, GEO/AEO, tracking, comparativas
-- Internal linking entre artículos de blog y páginas de servicio
+- Más artículos de blog (target: 2/mes) — clusters pendientes: Google Ads, GEO/AEO, tracking, comparativas
+- Crear servicio `ad-creatives` en `services.ts` (referenciado en `/services` pero sin página de detalle)
 
 #### Configuración Vercel (env vars pendientes)
 - `NEXT_PUBLIC_WHATSAPP_NUMBER` — número WA sin + ni espacios
 - Verificar que `NEXT_PUBLIC_SITE_URL=https://www.clickonversion.com` esté configurado
 
 #### SEO pendiente
-- **OG images por página** — actualmente todas usan la misma imagen genérica (`/opengraph-image`). Cuando haya screenshots disponibles, crear OG images específicas por página clave
-- **Google Search Console** — agregar `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` en Vercel y hacer submit de `/sitemap.xml` en GSC
-- **`twitter.site`** — si se crea cuenta Twitter/X, agregar el handle en root `layout.tsx` metadata
-- **sameAs social profiles** — agregar Instagram, Facebook, Google Business Profile en Organization schema
+- **Google Business Profile** — crear perfil Valencia, Carabobo (señal geográfica crítica para SEO local VE)
+- **GSC submit** — enviar `https://www.clickonversion.com/sitemap.xml` + solicitar indexación de las 8 páginas pilares
+- **OG images por página** — actualmente todas usan la misma imagen genérica (`/opengraph-image`). Crear OG images específicas por página clave cuando haya screenshots
+- **sameAs social profiles** — agregar Instagram, Facebook, Google Business Profile en Organization schema de `layout.tsx` cuando estén verificados
+- **`twitter.site`** — agregar el handle en root `layout.tsx` metadata cuando haya cuenta Twitter/X
 - **Más FAQs** en páginas clave: `ai-seo`, `local-seo`, `whatsapp-business`
+- **Schema LocalBusiness/Organization** en `/about`
+- **Article schema** en posts de blog
+- **Señales geográficas** Venezuela/Valencia más explícitas en hero y páginas de servicios
 
 #### Seguridad pendiente
 - **Rate limiting persistente** — el limiter actual es en memoria por instancia serverless (suficiente para volumen actual). Escalar a **Vercel KV (Upstash Redis)** cuando el tráfico crezca
@@ -212,6 +217,15 @@ Cada página emite JSON-LD `Service` + `FAQPage` + `BreadcrumbList`. Mobile: car
 - **Navbar "CRM WhatsApp" dropdown** — `WhatsappCrmMenu` con Callbell, Kommo, Manychat; navbar ampliado a `maxWidth: 1480px`; burger a `≤1024px`; iconos SVG ilustrativos (no emojis)
 - **Manychat** agregado como nuevo servicio en `src/data/services.ts` (categoría `automation`); plan Enterprise/Personalizado incluido en `en` y `es`
 - **Test suite CRM** — `src/e2e/crm-pages.spec.ts`: sin scroll horizontal a 5 viewports, precios visibles, FAQ abre
+- **SEO Fase 1 — Estrategia 3 pilares (2026-11-26):** Auditoria SEO → cero indexación → estrategia "Option B": foco en SEO orgánico · Meta/Google Ads · Automatización IA WhatsApp. Implementado:
+  - `src/app/layout.tsx` — Organization JSON-LD y metadata root en español (`es_419`), keywords y `serviceType`/`knowsAbout` centrados en 3 pilares
+  - `src/data/blog.ts` — campo `relatedService: { slug, name, desc }` añadido a `BlogPost`; todos los 8 posts publicados (`published: true`) con servicio relacionado mapeado
+  - `src/app/(marketing)/blog/[slug]/page.tsx` — fix crítico: "Sigue leyendo" cards apuntaban a `/blog` en vez de `/blog/${p.slug}`; sidebar CTA dinámico por categoría; bloque "Servicio relacionado" al final del artículo; BlogPosting JSON-LD con `about` al servicio
+  - `src/app/(marketing)/page.tsx` — H1 cambiado a "Más clientes con SEO, Ads y agentes de IA." (keywords explícitas); subtítulo incluye "Agencia de marketing digital desde Valencia, Venezuela"; SERVICES array con `href` y `primary`; 3 cards primarios (SEO/Ads/IA) con altura 440px y badge "ESPECIALIDAD"
+  - `src/app/(marketing)/services/page.tsx` — sección "Nuestras especialidades" (navy) con 3 tarjetas de pilares antes del bloque principal
+  - `src/components/marketing/navbar.tsx` — "CRM WhatsApp" → "IA + WhatsApp"; dropdown prioriza Agentes IA + WhatsApp Business, luego herramientas CRM
+  - `src/app/sitemap.ts` — servicios pilares (`seo`, `local-seo`, `technical-seo`, `meta-ads`, `google-ads`, `tiktok-ads`, `ai-agents`, `whatsapp-business`) en priority 0.9; secundarios en 0.6
+- **Rediseño páginas de servicio `/services/[slug]` (2026-11-26):** Template reescrito completo al brand v4 (`ck-*`). Antes: fondo negro `#010E25`, clases Tailwind dark, `container-wide`. Ahora: fondo crema, `ck-wrap`/`ck-section`/`ck-btn`/`ck-plan`/`ck-tag`/`ck-check`. Tags de color por categoría: `[SEO]` sky `#D6EBFF`, `[IA]` lavanda `#E4DEFF`, `[ADS]` durazno `#FFDCC7`. Sección proceso en navy para contraste. Las 3 páginas CRM estáticas (callbell/kommo/manychat) **no se modificaron**. Mapa de accent en `ACCENT` record al tope del archivo.
 
 ---
 

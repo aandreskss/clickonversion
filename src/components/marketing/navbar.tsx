@@ -8,7 +8,7 @@ import { waLink } from "@/lib/whatsapp"
 
 const NAV_LINKS = [
   { key: "services", href: "/services", label: "Servicios" },
-  { key: "crm-whatsapp", href: "/services", label: "CRM WhatsApp" },
+  { key: "crm-whatsapp", href: "/services", label: "IA + WhatsApp" },
   { key: "pricing", href: "/pricing", label: "Precios" },
   { key: "projects", href: "/projects", label: "Proyectos" },
   { key: "apps", href: "/apps", label: "Apps" },
@@ -94,19 +94,46 @@ function WhatsappCrmMenu({ active }: { active: boolean }) {
   return (
     <div ref={ref} className="ck-dd" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
       <Link
-        href="/services"
+        href="/services#ia"
         className="ck-navlink ck-dd-btn"
         aria-current={active ? "page" : undefined}
         aria-expanded={open}
         aria-haspopup="true"
         onFocus={() => setOpen(true)}
       >
-        CRM WhatsApp
+        IA + WhatsApp
         <svg aria-hidden="true" viewBox="0 0 24 24" width={14} height={14} fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" style={{ transition: "transform .2s", transform: open ? "rotate(180deg)" : "none" }}><path d="M6 9l6 6 6-6" /></svg>
       </Link>
       {open && (
         <div className="ck-dd-panel">
-          {/* Callbell — bandeja compartida: burbuja con dos agentes */}
+          {/* Agentes IA — estrella principal */}
+          <Link href="/services/ai-agents" className="ck-dd-item" onClick={() => setOpen(false)}>
+            <span className="ck-dd-icon" aria-hidden="true" style={{ background: "#E4DEFF" }}>
+              <svg viewBox="0 0 24 24" width={22} height={22} fill="none" stroke="#010E25" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M16.9 16.9l2.1 2.1M4.9 19.1l2.1-2.1M16.9 7.1l2.1-2.1" />
+              </svg>
+            </span>
+            <span style={{ display: "flex", flexDirection: "column", gap: 2, lineHeight: 1.3 }}>
+              <span style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 600, fontSize: 15 }}>Agentes de IA <span className="ck-mono" style={{ fontSize: 10, background: "#E4DEFF", borderRadius: 6, padding: "2px 6px" }}>24/7</span></span>
+              <span style={{ fontSize: 13, color: "#5A6178" }}>Responde, califica y cierra ventas por WhatsApp</span>
+            </span>
+          </Link>
+          {/* WhatsApp Business */}
+          <Link href="/services/whatsapp-business" className="ck-dd-item" onClick={() => setOpen(false)}>
+            <span className="ck-dd-icon" aria-hidden="true" style={{ background: "#D3F2E3" }}>
+              <svg viewBox="0 0 24 24" width={22} height={22} fill="none" stroke="#010E25" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </span>
+            <span style={{ display: "flex", flexDirection: "column", gap: 2, lineHeight: 1.3 }}>
+              <span style={{ fontWeight: 600, fontSize: 15 }}>WhatsApp Business API</span>
+              <span style={{ fontSize: 13, color: "#5A6178" }}>Alta, verificación y automatización WABA</span>
+            </span>
+          </Link>
+          <div style={{ height: 1, background: "rgba(1,14,37,.1)", margin: "4px 0" }} />
+          <span className="ck-mono" style={{ fontSize: 11, color: "#5A6178", padding: "4px 12px" }}>HERRAMIENTAS CRM</span>
+          {/* Callbell */}
           <Link href="/services/callbell" className="ck-dd-item" onClick={() => setOpen(false)}>
             <span className="ck-dd-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width={22} height={22} fill="none" stroke="#010E25" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
@@ -120,7 +147,7 @@ function WhatsappCrmMenu({ active }: { active: boolean }) {
               <span style={{ fontSize: 13, color: "#5A6178" }}>WhatsApp multicanal para equipos de ventas</span>
             </span>
           </Link>
-          {/* Kommo — pipeline CRM: tres columnas descendentes */}
+          {/* Kommo */}
           <Link href="/services/kommo" className="ck-dd-item" onClick={() => setOpen(false)}>
             <span className="ck-dd-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width={22} height={22} fill="none" stroke="#010E25" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
@@ -134,7 +161,7 @@ function WhatsappCrmMenu({ active }: { active: boolean }) {
               <span style={{ fontSize: 13, color: "#5A6178" }}>CRM conversacional con pipeline y WhatsApp</span>
             </span>
           </Link>
-          {/* Manychat — automatización: nodo que se bifurca en dos respuestas */}
+          {/* Manychat */}
           <Link href="/services/manychat" className="ck-dd-item" onClick={() => setOpen(false)}>
             <span className="ck-dd-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width={22} height={22} fill="none" stroke="#010E25" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
@@ -153,8 +180,8 @@ function WhatsappCrmMenu({ active }: { active: boolean }) {
             </span>
           </Link>
           <div style={{ height: 1, background: "rgba(1,14,37,.1)", margin: "4px 0" }} />
-          <Link href="/services" className="ck-dd-item ck-dd-sub" onClick={() => setOpen(false)}>
-            Ver todos los servicios <span className="ck-arrow">→</span>
+          <Link href="/services#ia" className="ck-dd-item ck-dd-sub" onClick={() => setOpen(false)}>
+            Ver todos los servicios de IA <span className="ck-arrow">→</span>
           </Link>
         </div>
       )}

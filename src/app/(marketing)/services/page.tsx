@@ -205,6 +205,32 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      {/* ESPECIALIDADES — 3 pilares principales */}
+      <section style={{ padding: "0 16px 32px" }}>
+        <div style={{ maxWidth: 1272, margin: "0 auto", background: "#010E25", borderRadius: 36, padding: "clamp(28px, 4vw, 48px)", display: "flex", flexDirection: "column", gap: 24 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+              <span className="ck-eyebrow" style={{ color: "rgba(255,255,255,.6)" }}>Nuestras especialidades</span>
+              <p style={{ fontSize: 17, color: "rgba(255,255,255,.85)", maxWidth: 560, margin: 0 }}>Las tres áreas donde concentramos nuestra experiencia y donde Google nos está viendo crecer.</p>
+            </div>
+            <Link className="ck-btn" href="/pricing" style={{ background: "#FE5C02", color: "#fff", minHeight: 46, whiteSpace: "nowrap" }}>Ver precios ↗</Link>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))", gap: 16 }}>
+            {[
+              { tag: "[SEO]", bg: "#D6EBFF", href: "/services/seo", title: "SEO local, técnico y visibilidad en IA", sub: "Que te encuentren en Google, Maps y ChatGPT" },
+              { tag: "[ADS]", bg: "#FFDCC7", href: "/services/meta-ads", title: "Meta Ads, Google Ads y TikTok Ads", sub: "Campañas que llenan tu WhatsApp de mensajes" },
+              { tag: "[IA]",  bg: "#E4DEFF", href: "/services/ai-agents", title: "Agentes de IA para WhatsApp", sub: "Responde 24/7, califica leads y cierra ventas" },
+            ].map((p) => (
+              <Link key={p.tag} href={p.href} style={{ background: p.bg, borderRadius: 24, padding: "24px 22px", display: "flex", flexDirection: "column", gap: 12, textDecoration: "none", color: "#010E25", transition: "opacity .2s" }}>
+                <span className="ck-tag" style={{ alignSelf: "flex-start", background: "rgba(255,255,255,.7)" }}>{p.tag}</span>
+                <strong style={{ fontSize: 19, fontWeight: 700, lineHeight: 1.25 }}>{p.title}</strong>
+                <span style={{ fontSize: 15, color: "#2A3147" }}>{p.sub} <span style={{ fontWeight: 700 }}>→</span></span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <div style={{ maxWidth: 1272, margin: "0 auto", padding: "0 16px", display: "flex", flexDirection: "column", gap: 24 }}>
         {BLOCKS.map((b) => {
           const sub = b.dark ? "rgba(255,255,255,.82)" : "#2A3147"

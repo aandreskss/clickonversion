@@ -6,19 +6,62 @@ import { TeamGrid } from "@/components/brand/team-grid"
 import { ValueCube } from "@/components/brand/value-cube"
 import { waLink } from "@/lib/whatsapp"
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.clickonversion.com"
+
 export const metadata: Metadata = {
   title: "Quiénes somos — tres personas, cero tickets",
   description:
-    "ClicKonversion es un estudio pequeño de estrategia, tecnología y crecimiento hecho en Venezuela. Conoce a Arnaldo, Abisai y Yoli: hablas con quien hace el trabajo.",
+    "ClicKonversion es un estudio de marketing digital con sede en Valencia, Venezuela. Atendemos negocios en LATAM, España y EE. UU. Hablas con Arnaldo, Abisai y Yoli: quienes hacen el trabajo.",
   alternates: { canonical: "https://www.clickonversion.com/about" },
   openGraph: {
     title: "Quiénes somos | ClicKonversion",
-    description: "Tres personas. Cero tickets. Expertos que hablan como amigos.",
+    description: "Tres personas. Cero tickets. Expertos que hablan como amigos. Con sede en Venezuela, para el mundo.",
     url: "https://www.clickonversion.com/about",
     siteName: "ClicKonversion",
     locale: "es_419",
     type: "website",
   },
+}
+
+const localBusinessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": ["LocalBusiness", "ProfessionalService"],
+  "@id": `${siteUrl}/#localbusiness`,
+  name: "ClicKonversion",
+  description: "Agencia de marketing digital con sede en Valencia, Venezuela. SEO técnico y local, publicidad en Meta, Google y TikTok, agentes de IA, WhatsApp Business API y desarrollo web para negocios en LATAM, España y EE. UU.",
+  url: siteUrl,
+  logo: { "@type": "ImageObject", url: `${siteUrl}/brand/clickonversion-logo-color.svg` },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Valencia",
+    addressRegion: "Carabobo",
+    addressCountry: "VE",
+  },
+  areaServed: [
+    { "@type": "Country", name: "Venezuela" },
+    { "@type": "Country", name: "United States" },
+    { "@type": "Country", name: "Spain" },
+    { "@type": "Country", name: "Colombia" },
+    { "@type": "Country", name: "Mexico" },
+  ],
+  serviceType: [
+    "SEO", "Local SEO", "Technical SEO", "Google Ads", "Meta Ads", "TikTok Ads",
+    "WhatsApp Business API", "AI Agents", "CRM Implementation", "Web Development",
+  ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    email: "hello@clickonversion.com",
+    contactType: "customer support",
+    areaServed: ["VE", "US", "ES", "CO", "MX"],
+    availableLanguage: ["Spanish", "English"],
+  },
+  founder: {
+    "@type": "Person",
+    name: "Arnaldo Casadiego",
+    url: `${siteUrl}/about/arnaldo`,
+    sameAs: "https://www.linkedin.com/in/arnaldocasadiego/",
+  },
+  sameAs: ["https://www.linkedin.com/in/arnaldocasadiego/"],
 }
 
 const SLIDERS = [
@@ -34,6 +77,7 @@ const DONT = ["Un ejecutivo de cuenta se pondrá en contacto.", "Resultados gara
 export default function AboutPage() {
   return (
     <MarketingLayout active="about">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd).replace(/</g, "\\u003c") }} />
       <section className="ck-dots" style={{ padding: "56px 0 72px" }}>
         <div className="ck-wrap" style={{ display: "flex", flexDirection: "column", gap: 24, maxWidth: 1240 }}>
           <nav aria-label="Migas de pan"><ol className="ck-crumbs"><li><Link href="/">Inicio</Link></li><li aria-hidden="true">/</li><li aria-current="page" style={{ color: "#010E25", fontWeight: 700 }}>Quiénes somos</li></ol></nav>

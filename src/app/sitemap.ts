@@ -16,11 +16,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     }))
 
+  const PRIMARY_SLUGS = new Set([
+    "seo", "local-seo", "technical-seo",
+    "meta-ads", "google-ads", "tiktok-ads",
+    "ai-agents", "whatsapp-business",
+  ])
+
   const serviceEntries: MetadataRoute.Sitemap = services.map((s) => ({
     url: `${siteUrl}/services/${s.slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
-    priority: 0.8,
+    priority: PRIMARY_SLUGS.has(s.slug) ? 0.9 : 0.6,
   }))
 
   return [

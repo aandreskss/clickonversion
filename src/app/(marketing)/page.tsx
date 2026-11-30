@@ -11,13 +11,13 @@ import { LogoSymbol } from "@/components/ui/logo-wordmark"
 import { waLink } from "@/lib/whatsapp"
 
 export const metadata: Metadata = {
-  title: { absolute: "ClicKonversion — Marketing hecho por personas: SEO, Ads, IA y WhatsApp" },
+  title: { absolute: "ClicKonversion — Agencia de marketing digital desde Venezuela para LATAM y el mundo" },
   description:
-    "SEO local y técnico, Meta y Google Ads, agentes de IA para WhatsApp, desarrollo web y medición de conversiones. Un equipo de tres personas que te explica cada decisión.",
+    "Agencia de marketing digital con sede en Valencia, Venezuela. SEO local y técnico, Meta y Google Ads, agentes de IA para WhatsApp, desarrollo web. Atendemos LATAM, España y EE. UU.",
   alternates: { canonical: "https://www.clickonversion.com" },
   openGraph: {
-    title: "ClicKonversion — Marketing hecho por personas, para personas",
-    description: "SEO, anuncios, agentes de IA, webs y medición explicados en cristiano. Hablas con nosotros, no con un ticket.",
+    title: "ClicKonversion — Agencia de marketing digital desde Venezuela",
+    description: "SEO, anuncios, agentes de IA, webs y medición. Un equipo desde Venezuela que atiende LATAM, España y EE. UU. Hablas con nosotros, no con un ticket.",
     url: "https://www.clickonversion.com",
     siteName: "ClicKonversion",
     locale: "es_419",
@@ -26,12 +26,12 @@ export const metadata: Metadata = {
 }
 
 const SERVICES = [
-  { tag: "[SEO]", n: "01", bg: "#D6EBFF", q: "«Nadie me encuentra en Google.»", t: "SEO y búsqueda en IA", d: "SEO local, SEO técnico, Google Business y visibilidad en ChatGPT. Con reportes que entiendes." },
-  { tag: "[ADS]", n: "02", bg: "#FFDCC7", q: "«Pago anuncios y no sé qué funciona.»", t: "Meta, Google y TikTok Ads", d: "Campañas y creativos que llevan a la gente a escribirte. Reporte semanal en lenguaje humano." },
-  { tag: "[IA]", n: "03", bg: "#E4DEFF", q: "«Me escriben de noche y nadie responde.»", t: "Agentes IA y automatización", d: "El agente de IA responde, califica y te pasa al cliente listo. Tú cierras la venta." },
-  { tag: "[CHAT]", n: "04", bg: "#D3F2E3", q: "«Se me pierden los mensajes.»", t: "WhatsApp y atención", d: "WhatsApp Business, CRM y seguimiento para que ningún cliente se quede esperando." },
-  { tag: "[DEV]", n: "05", bg: "#010E25", dark: true, q: "«Mi web es lenta y no vende.»", t: "Desarrollo web y apps", d: "Páginas web, aplicaciones web, apps y landings optimizadas para convertir visitas en clientes." },
-  { tag: "[TRACKING]", n: "06", bg: "#FFF8F0", line: true, q: "«No sé de dónde vienen mis ventas.»", t: "Configuración técnica y medición", d: "API de conversiones de Meta, píxel y conversiones en Google, Meta y TikTok Ads." },
+  { tag: "[SEO]",      n: "01", bg: "#D6EBFF",  q: "«Nadie me encuentra en Google.»",           t: "SEO y búsqueda en IA",             d: "SEO local, SEO técnico, Google Business y visibilidad en ChatGPT. Con reportes que entiendes.", href: "/services/seo",        primary: true },
+  { tag: "[ADS]",      n: "02", bg: "#FFDCC7",  q: "«Pago anuncios y no sé qué funciona.»",     t: "Meta, Google y TikTok Ads",        d: "Campañas y creativos que llevan a la gente a escribirte. Reporte semanal en lenguaje humano.", href: "/services/meta-ads",   primary: true },
+  { tag: "[IA]",       n: "03", bg: "#E4DEFF",  q: "«Me escriben de noche y nadie responde.»",  t: "Agentes IA y automatización",      d: "El agente de IA responde, califica y te pasa al cliente listo. Tú cierras la venta.",         href: "/services/ai-agents", primary: true },
+  { tag: "[CHAT]",     n: "04", bg: "#D3F2E3",  q: "«Se me pierden los mensajes.»",             t: "WhatsApp y atención",              d: "WhatsApp Business, CRM y seguimiento para que ningún cliente se quede esperando.",             href: "/services#chat" },
+  { tag: "[DEV]",      n: "05", bg: "#010E25",  q: "«Mi web es lenta y no vende.»",             t: "Desarrollo web y apps",            d: "Páginas web, aplicaciones web, apps y landings optimizadas para convertir visitas en clientes.", href: "/services#dev",   dark: true },
+  { tag: "[TRACKING]", n: "06", bg: "#FFF8F0",  q: "«No sé de dónde vienen mis ventas.»",       t: "Configuración técnica y medición", d: "API de conversiones de Meta, píxel y conversiones en Google, Meta y TikTok Ads.",              href: "/services#tracking", line: true },
 ]
 
 const STEPS = [
@@ -57,19 +57,20 @@ export default function HomePage() {
               <span className="ck-tag" style={{ background: "#fff" }}>[DEV]</span>
               <span className="ck-tag" style={{ background: "#fff" }}>[TRACKING]</span>
             </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <span className="ck-dot" style={{ background: "#22C55E" }} />
+              <span style={{ fontSize: 14, fontWeight: 600, color: "#3A4158" }}>Desde Venezuela · para LATAM, España y EE. UU.</span>
+            </div>
             <h1 style={{ fontSize: "clamp(28px, 4.4vw, 80px)", lineHeight: 1 }}>
-              <span style={{ display: "block" }}>Marketing hecho</span>
+              <span style={{ display: "block" }}>Más clientes con</span>
               <span style={{ display: "block" }}>
-                por{" "}
-                <span style={{ position: "relative", display: "inline-block", color: "#FE5C02" }}>
-                  personas
-                </span>
-                ,
+                <span style={{ color: "#FE5C02" }}>SEO</span>
+                {", Ads"}
               </span>
-              <span style={{ display: "block" }}>para personas.</span>
+              <span style={{ display: "block" }}>y agentes de IA.</span>
             </h1>
             <p style={{ fontSize: "clamp(18px, 1.6vw, 21px)", color: "#3A4158", maxWidth: 520 }}>
-              SEO, anuncios, agentes de IA y webs explicados en cristiano. Hablas con nosotros, no con un ticket.
+              Agencia de marketing digital desde Valencia, Venezuela. Atendemos LATAM, España y EE. UU. Hablas con nosotros, no con un ticket.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 14 }}>
               <Link className="ck-btn ck-btn-primary" href="/pricing">Ver precios y paquetes ↗</Link>
@@ -148,10 +149,10 @@ export default function HomePage() {
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))", gap: 20 }}>
             {SERVICES.map((s) => (
-              <Link key={s.tag} href="/services" className="ck-svc" style={{ background: s.bg, border: s.line ? "1.5px solid #010E25" : undefined, color: s.dark ? "#fff" : "#010E25", borderRadius: 28, padding: 28, minHeight: 420, display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 28 }}>
+              <Link key={s.tag} href={s.href} className="ck-svc" style={{ background: s.bg, border: s.line ? "1.5px solid #010E25" : undefined, color: s.dark ? "#fff" : "#010E25", borderRadius: 28, padding: 28, minHeight: s.primary ? 440 : 380, display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 28 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <span className="ck-tag" style={s.dark ? { color: "#fff", borderColor: "rgba(255,255,255,.6)" } : { background: s.line ? "#fff" : undefined }}>{s.tag}</span>
-                  <span className="ck-mono" style={{ fontSize: 13, color: s.dark ? "rgba(255,255,255,.7)" : "#3A4158" }}>{s.n}</span>
+                  <span className="ck-mono" style={{ fontSize: 13, color: s.dark ? "rgba(255,255,255,.7)" : "#3A4158" }}>{s.primary ? "ESPECIALIDAD" : s.n}</span>
                 </div>
                 <div className="ck-q" style={{ alignSelf: "flex-start", background: "#fff", color: "#010E25", border: s.line ? "1.5px solid #010E25" : undefined, borderRadius: "18px 18px 18px 6px", padding: "12px 16px", fontSize: 16, fontWeight: 500, boxShadow: "0 18px 30px -20px rgba(1,14,37,.45)" }}>{s.q}</div>
                 <div className="ck-ttl" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -203,7 +204,7 @@ export default function HomePage() {
               <span className="ck-eyebrow">05 · Quiénes somos</span>
               <h2 style={{ fontSize: "clamp(38px, 5vw, 64px)" }}>Hablas con quien <span style={{ color: "#FE5C02" }}>hace el trabajo</span>.</h2>
             </div>
-            <p style={{ maxWidth: 440, fontSize: 19, color: "#3A4158" }}>Somos tres: Arnaldo, Abisai y Yoli. Un equipo pequeño a propósito: aquí no hay ejecutivos de cuenta, cada decisión te la explica quien la ejecuta.</p>
+            <p style={{ maxWidth: 440, fontSize: 19, color: "#3A4158" }}>Somos tres: Arnaldo, Abisai y Yoli — con sede en Valencia, Venezuela, y clientes en LATAM, España y EE. UU. Aquí no hay ejecutivos de cuenta, cada decisión te la explica quien la ejecuta.</p>
           </div>
           <TeamGrid />
           <div style={{ display: "flex", justifyContent: "flex-end" }}><span className="ck-hand" style={{ fontSize: 30, color: "#C94400", transform: "rotate(-3deg)" }}>— prometido, el equipo.</span></div>

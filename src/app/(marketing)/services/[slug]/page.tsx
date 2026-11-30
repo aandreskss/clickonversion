@@ -1,18 +1,21 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowRight, Check, X } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { MarketingLayout } from "@/components/marketing/marketing-layout"
 import { HomepageCta } from "@/components/sections/homepage-cta"
 import { ServiceFaq } from "@/components/sections/service-faq"
-import { services, getServiceBySlug } from "@/data/services"
+import { services, getServiceBySlug, getServicesByCategory } from "@/data/services"
+import { waLink } from "@/lib/whatsapp"
 
-const ACCENT_HEX = {
-  mint: "#78E6B3",
-  violet: "#7885FF",
-  warm: "#FFCB86",
-  orange: "#FE5C02",
-} as const
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.clickonversion.com"
+
+const ACCENT: Record<string, { bg: string; text: string; tag: string }> = {
+  mint:   { bg: "#D6EBFF", text: "#1A3FB0", tag: "[SEO]" },
+  violet: { bg: "#E4DEFF", text: "#5142EB", tag: "[IA]" },
+  warm:   { bg: "#FFDCC7", text: "#C94400", tag: "[ADS]" },
+  orange: { bg: "#FFF3EC", text: "#FE5C02", tag: "[SERVICIO]" },
+}
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -26,19 +29,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const service = getServiceBySlug(slug)
   if (!service) return {}
-  const { en } = service
+  const { es } = service
   return {
-    title: `${en.name} — ${en.tagline} | ClicKonversion`,
-    description: en.description,
-    alternates: {
-      canonical: `https://www.clickonversion.com/services/${slug}`,
-    },
+    title: `${es.name} — ${es.tagline} | ClicKonversion`,
+    description: es.description,
+    alternates: { canonical: `${siteUrl}/services/${slug}` },
     openGraph: {
-      title: `${en.name} | ClicKonversion`,
-      description: en.tagline,
-      url: `https://www.clickonversion.com/services/${slug}`,
+      title: `${es.name} | ClicKonversion`,
+      description: es.tagline,
+      url: `${siteUrl}/services/${slug}`,
       siteName: "ClicKonversion",
-      locale: "en_US",
+      locale: "es_419",
       type: "website",
     },
   }
@@ -49,255 +50,288 @@ export default async function ServiceSlugPage({ params }: Props) {
   const service = getServiceBySlug(slug)
   if (!service) notFound()
 
-  const { en } = service
-  const accent = ACCENT_HEX[service.accent]
+  const content = service.es
+  const acc = ACCENT[service.accent] ?? ACCENT.orange
+
+  const serviceUrl = `${siteUrl}/services/${slug}`
+
+  const relatedServices = getServicesByCategory(service.category)
+    .filter((s) => s.slug !== slug)
+    .slice(0, 3)
+
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${serviceUrl}#service`,
+    name: content.name,
+    description: content.description,
+    url: serviceUrl,
+    provider: { "@id": `${siteUrl}/#organization` },
+    serviceType: content.name,
+    areaServed: [
+      { "@type": "Country", name: "Venezuela" },
+      { "@type": "Country", name: "United States" },
+      { "@type": "Country", name: "Spain" },
+    ],
+  }
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: siteUrl },
+      { "@type": "ListItem", position: 2, name: "Servicios", item: `${siteUrl}/services` },
+      { "@type": "ListItem", position: 3, name: content.name, item: serviceUrl },
+    ],
+  }
+
+  const faqJsonLd = content.faq.length > 0 ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: content.faq.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  } : null
 
   return (
     <MarketingLayout>
-      {/* ── Hero ── */}
-      <section className="pt-32 pb-20 bg-[#010E25]" aria-label="Service overview">
-        <div className="container-wide">
-          {/* Breadcrumb */}
-          <nav className="flex items-center gap-2 text-xs text-[#4E5D6E] mb-8" aria-label="Breadcrumb">
-            <Link href="/services" className="hover:text-[#A8B3C0] transition-colors">
-              Services
-            </Link>
-            <span>/</span>
-            <span className="text-[#A8B3C0]">{en.name}</span>
-          </nav>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }} />
+      {faqJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }} />}
 
-          <div className="max-w-3xl">
-            {/* Icon */}
-            <div className="text-4xl mb-6">{service.icon}</div>
+      <div className="ck">
 
-            <h1 className="font-display text-[clamp(2.5rem,5vw,3.75rem)] font-extrabold text-white leading-tight mb-4">
-              {en.name}
-            </h1>
+        {/* ── HERO ── */}
+        <section className="ck-dots" style={{ padding: "96px 0 80px" }}>
+          <div className="ck-wrap" style={{ display: "flex", flexDirection: "column", gap: 32 }}>
 
-            <p
-              className="text-xl font-semibold mb-5"
-              style={{ color: accent }}
-            >
-              {en.tagline}
-            </p>
+            {/* Breadcrumb */}
+            <nav aria-label="Migas de pan" style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "var(--ck-slate)" }}>
+              <Link href="/services" style={{ color: "var(--ck-slate)", textDecoration: "none" }}>Servicios</Link>
+              <span>/</span>
+              <span style={{ color: "var(--ck-body)" }}>{content.name}</span>
+            </nav>
 
-            <p className="text-[#A8B3C0] text-lg leading-relaxed mb-6 max-w-2xl">
-              {en.description}
-            </p>
+            <div style={{ maxWidth: 740, display: "flex", flexDirection: "column", gap: 20 }}>
+              <span className="ck-tag" style={{ background: acc.bg, color: acc.text, alignSelf: "flex-start" }}>
+                {acc.tag}
+              </span>
 
-            {/* Target audience chip */}
-            <div
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm border mb-10"
-              style={{
-                color: accent,
-                borderColor: `${accent}30`,
-                background: `${accent}10`,
-              }}
-            >
-              <span className="font-medium">Best for:</span>
-              <span className="text-white/80">{en.targetAudience}</span>
-            </div>
+              <h1 style={{ fontSize: "clamp(2.4rem, 5vw, 3.75rem)", lineHeight: 1.08, fontWeight: 800, color: "var(--ck-navy)" }}>
+                {content.name}
+              </h1>
 
-            {/* CTAs */}
-            <div className="flex flex-wrap gap-4">
-              <Link
-                href="/audit"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-[#FE5C02] text-white font-semibold rounded-xl hover:bg-[#C94400] transition-all duration-150 active:scale-[0.98] shadow-lg shadow-[#FE5C02]/25"
-              >
-                Get a Free Audit
-                <ArrowRight size={18} />
-              </Link>
-              <Link
-                href="/audit"
-                className="inline-flex items-center gap-2 px-8 py-4 text-[#A8B3C0] font-semibold rounded-xl border border-white/10 hover:text-white hover:border-white/20 hover:bg-white/5 transition-all duration-150"
-              >
-                Talk to us first
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+              <p style={{ fontSize: "clamp(1.1rem, 1.8vw, 1.35rem)", fontWeight: 600, color: acc.text }}>
+                {content.tagline}
+              </p>
 
-      {/* ── Included / Not Included ── */}
-      <section className="py-16 bg-[#151E2D]" aria-label="What's included">
-        <div className="container-wide">
-          <div className="grid md:grid-cols-2 gap-10">
-            {/* Included */}
-            <div>
-              <h2 className="font-display text-xl font-bold text-white mb-6">
-                What&apos;s included
-              </h2>
-              <ul className="space-y-3">
-                {en.included.map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <span
-                      className="flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center mt-0.5"
-                      style={{ background: `${accent}15`, color: accent }}
-                    >
-                      <Check size={12} />
-                    </span>
-                    <span className="text-sm text-[#A8B3C0] leading-relaxed">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+              <p style={{ fontSize: "clamp(1rem, 1.3vw, 1.1rem)", color: "var(--ck-body)", lineHeight: 1.7, maxWidth: 600 }}>
+                {content.description}
+              </p>
 
-            {/* Not included */}
-            <div>
-              <h2 className="font-display text-xl font-bold text-white mb-6">
-                Not included
-              </h2>
-              <ul className="space-y-3">
-                {en.notIncluded.map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <span className="flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center mt-0.5 bg-white/5 text-[#4E5D6E]">
-                      <X size={12} />
-                    </span>
-                    <span className="text-sm text-[#7A8799] leading-relaxed">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Process ── */}
-      <section className="py-16 bg-[#010E25]" aria-label="Our process">
-        <div className="container-wide">
-          <p className="eyebrow mb-3" style={{ color: accent }}>
-            How it works
-          </p>
-          <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-bold text-white mb-12 max-w-lg">
-            A clear process from day one.
-          </h2>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {en.process.map((step) => (
-              <div
-                key={step.step}
-                className="relative rounded-2xl p-6 border border-white/[0.07] bg-white/[0.02]"
-              >
-                <div
-                  className="font-display text-3xl font-extrabold mb-4 leading-none"
-                  style={{ color: `${accent}30` }}
-                >
-                  {step.step}
-                </div>
-                <h3 className="font-display text-base font-bold text-white mb-2">
-                  {step.title}
-                </h3>
-                <p className="text-sm text-[#7A8799] leading-relaxed">
-                  {step.description}
-                </p>
+              <div style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "8px 16px", borderRadius: 999, background: acc.bg, fontSize: 13, color: acc.text, fontWeight: 500, alignSelf: "flex-start" }}>
+                <span style={{ fontWeight: 700 }}>Ideal para:</span>
+                <span>{content.targetAudience}</span>
               </div>
-            ))}
+
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+                <Link className="ck-btn ck-btn-primary" href="/audit">
+                  Auditoría gratuita →
+                </Link>
+                <a
+                  className="ck-btn"
+                  href={waLink(`Hola, quiero saber más sobre ${content.name}`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ border: "1.5px solid var(--ck-navy)", color: "var(--ck-navy)", background: "transparent" }}
+                >
+                  Escríbenos por WhatsApp
+                </a>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ── Plans ── */}
-      <section className="py-16 bg-[#151E2D]" aria-label="Plans and pricing">
-        <div className="container-wide">
-          <p className="eyebrow mb-3" style={{ color: accent }}>
-            Pricing
-          </p>
-          <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-bold text-white mb-12 max-w-lg">
-            Transparent pricing. No surprises.
-          </h2>
+        {/* ── QUÉ INCLUYE ── */}
+        <section style={{ padding: "72px 0", background: "#fff", borderTop: "1.5px solid #EDE8E0", borderBottom: "1.5px solid #EDE8E0" }}>
+          <div className="ck-wrap">
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 48 }}>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {en.plans.map((plan, idx) => {
-              const isFirst = idx === 0
-              return (
+              {/* Incluye */}
+              <div>
+                <p className="ck-eyebrow" style={{ color: acc.text, marginBottom: 20 }}>Qué incluye</p>
+                <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 12 }}>
+                  {content.included.map((item) => (
+                    <li key={item} style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
+                      <span style={{ flexShrink: 0, width: 20, height: 20, borderRadius: "50%", background: acc.bg, display: "flex", alignItems: "center", justifyContent: "center", marginTop: 2, fontSize: 11, color: acc.text, fontWeight: 700 }}>✓</span>
+                      <span style={{ fontSize: 15, color: "var(--ck-body)", lineHeight: 1.6 }}>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* No incluye */}
+              <div>
+                <p className="ck-eyebrow" style={{ color: "var(--ck-slate)", marginBottom: 20 }}>No incluye</p>
+                <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 12 }}>
+                  {content.notIncluded.map((item) => (
+                    <li key={item} style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
+                      <span style={{ flexShrink: 0, width: 20, height: 20, borderRadius: "50%", background: "#F4F1EC", display: "flex", alignItems: "center", justifyContent: "center", marginTop: 2, fontSize: 11, color: "var(--ck-slate)" }}>✕</span>
+                      <span style={{ fontSize: 15, color: "var(--ck-slate)", lineHeight: 1.6 }}>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        {/* ── PROCESO ── */}
+        <section style={{ padding: "80px 0", background: "var(--ck-navy)" }}>
+          <div className="ck-wrap" style={{ display: "flex", flexDirection: "column", gap: 48 }}>
+            <div>
+              <span className="ck-eyebrow" style={{ color: acc.bg, marginBottom: 12, display: "block" }}>Cómo trabajamos</span>
+              <h2 style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.5rem)", fontWeight: 800, color: "#fff", maxWidth: 480 }}>
+                Un proceso claro desde el primer día.
+              </h2>
+            </div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 20 }}>
+              {content.process.map((step) => (
+                <div
+                  key={step.step}
+                  style={{ padding: "28px 24px", borderRadius: 20, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)" }}
+                >
+                  <div style={{ fontSize: 32, fontWeight: 800, color: acc.bg, opacity: 0.4, lineHeight: 1, marginBottom: 16 }}>{step.step}</div>
+                  <h3 style={{ fontSize: 15, fontWeight: 700, color: "#fff", marginBottom: 8 }}>{step.title}</h3>
+                  <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", lineHeight: 1.6 }}>{step.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── PLANES ── */}
+        <section className="ck-section">
+          <div className="ck-wrap" style={{ display: "flex", flexDirection: "column", gap: 48 }}>
+            <div>
+              <span className="ck-eyebrow" style={{ color: acc.text, marginBottom: 12, display: "block" }}>Precios</span>
+              <h2 style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.5rem)", fontWeight: 800, color: "var(--ck-navy)" }}>
+                Precios transparentes. Sin sorpresas.
+              </h2>
+            </div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 20 }}>
+              {content.plans.map((plan, idx) => (
                 <div
                   key={plan.name}
-                  className="relative rounded-2xl p-8 border transition-all duration-200"
-                  style={{
-                    borderColor: isFirst ? `${accent}40` : "rgba(255,255,255,0.07)",
-                    background: isFirst ? `${accent}08` : "rgba(255,255,255,0.02)",
-                  }}
+                  className={idx === 0 ? "ck-plan ck-plan-hot" : "ck-plan"}
+                  style={idx === 0 ? { borderColor: acc.text } : {}}
                 >
-                  {isFirst && (
-                    <div
-                      className="absolute top-4 right-4 text-xs font-semibold px-2.5 py-1 rounded-full"
-                      style={{ background: `${accent}20`, color: accent }}
-                    >
-                      Most popular
-                    </div>
+                  {idx === 0 && (
+                    <span className="ck-tag" style={{ background: acc.bg, color: acc.text, marginBottom: 16, display: "inline-block" }}>
+                      Más popular
+                    </span>
                   )}
+                  <div style={{ display: "flex", flexDirection: "column", gap: 4, marginBottom: 20 }}>
+                    <h3 style={{ fontSize: 20, fontWeight: 700, color: "var(--ck-navy)" }}>{plan.name}</h3>
+                    <p style={{ fontSize: 28, fontWeight: 800, color: idx === 0 ? acc.text : "var(--ck-navy)" }}>{plan.price}</p>
+                    <p style={{ fontSize: 12, color: "var(--ck-slate)" }}>{plan.note}</p>
+                  </div>
 
-                  <h3 className="font-display text-xl font-bold text-white mb-2">
-                    {plan.name}
-                  </h3>
-
-                  <p
-                    className="text-2xl font-extrabold mb-1"
-                    style={{ color: accent }}
-                  >
-                    {plan.price}
-                  </p>
-
-                  <p className="text-xs text-[#4E5D6E] mb-6">{plan.note}</p>
-
-                  <ul className="space-y-2.5 mb-8">
+                  <ul className="ck-check" style={{ marginBottom: 24 }}>
                     {plan.features.map((feat) => (
-                      <li key={feat} className="flex items-center gap-2.5">
-                        <Check size={13} style={{ color: accent, flexShrink: 0 }} />
-                        <span className="text-sm text-[#A8B3C0]">{feat}</span>
-                      </li>
+                      <li key={feat}>{feat}</li>
                     ))}
                   </ul>
 
                   <Link
+                    className={idx === 0 ? "ck-btn ck-btn-primary" : "ck-btn"}
                     href="/audit"
-                    className="block text-center py-3 rounded-xl text-sm font-semibold transition-all duration-150 border"
-                    style={{
-                      borderColor: isFirst ? accent : "rgba(255,255,255,0.1)",
-                      color: isFirst ? "#0B0E14" : "#A8B3C0",
-                      background: isFirst ? accent : "transparent",
-                    }}
+                    style={idx !== 0 ? { border: "1.5px solid var(--ck-navy)", color: "var(--ck-navy)", background: "transparent", display: "block", textAlign: "center" } : { display: "block", textAlign: "center" }}
                   >
-                    Get started
+                    Comenzar
                   </Link>
                 </div>
-              )
-            })}
+              ))}
+            </div>
+
+            <p style={{ fontSize: 12, color: "var(--ck-slate)", textAlign: "center" }}>
+              Precios en USD. Para proyectos de mayor escala, escríbenos para una propuesta a medida.
+            </p>
           </div>
+        </section>
 
-          <p className="mt-8 text-xs text-[#4E5D6E] text-center">
-            All prices in USD. Custom scopes available for larger projects — contact us for a tailored quote.
-          </p>
-        </div>
-      </section>
+        {/* ── FAQ ── */}
+        {content.faq.length > 0 && (
+          <section style={{ padding: "80px 0", background: "#fff", borderTop: "1.5px solid #EDE8E0" }}>
+            <div className="ck-wrap" style={{ display: "flex", flexDirection: "column", gap: 48 }}>
+              <div style={{ textAlign: "center" }}>
+                <span className="ck-eyebrow" style={{ color: acc.text, marginBottom: 12, display: "block" }}>FAQ</span>
+                <h2 style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.5rem)", fontWeight: 800, color: "var(--ck-navy)" }}>
+                  Preguntas frecuentes
+                </h2>
+              </div>
 
-      {/* ── FAQ ── */}
-      <section className="py-16 bg-[#010E25]" aria-label="Frequently asked questions">
-        <div className="container-wide">
-          <p className="eyebrow mb-3 text-center" style={{ color: accent }}>
-            FAQ
-          </p>
-          <h2 className="font-display text-[clamp(1.75rem,3.5vw,2.5rem)] font-bold text-white mb-12 text-center">
-            Common questions
-          </h2>
+              <ServiceFaq faqs={content.faq} accentColor={acc.text} />
 
-          <ServiceFaq faqs={en.faq} accentColor={accent} />
+              <div style={{ textAlign: "center" }}>
+                <p style={{ fontSize: 14, color: "var(--ck-slate)", marginBottom: 12 }}>¿Tienes alguna pregunta que no está aquí?</p>
+                <a
+                  href={waLink(`Hola, tengo una pregunta sobre ${content.name}`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 14, fontWeight: 600, color: acc.text, textDecoration: "none" }}
+                >
+                  Escríbenos directamente <ArrowRight size={14} />
+                </a>
+              </div>
+            </div>
+          </section>
+        )}
 
-          <div className="mt-12 text-center">
-            <p className="text-[#7A8799] text-sm mb-4">Have a question not answered here?</p>
-            <Link
-              href="/audit"
-              className="inline-flex items-center gap-2 text-sm font-semibold transition-colors"
-              style={{ color: accent }}
-            >
-              Ask us directly
-              <ArrowRight size={14} />
-            </Link>
-          </div>
-        </div>
-      </section>
+        {/* ── SERVICIOS RELACIONADOS ── */}
+        {relatedServices.length > 0 && (
+          <section className="ck-section" style={{ borderTop: "1.5px solid #EDE8E0" }}>
+            <div className="ck-wrap" style={{ display: "flex", flexDirection: "column", gap: 40 }}>
+              <div>
+                <span className="ck-eyebrow" style={{ color: "var(--ck-slate)", marginBottom: 12, display: "block" }}>También puede interesarte</span>
+                <h2 style={{ fontSize: "clamp(1.8rem, 3vw, 2.2rem)", fontWeight: 800, color: "var(--ck-navy)" }}>
+                  Servicios relacionados
+                </h2>
+              </div>
 
-      {/* Bottom CTA */}
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16 }}>
+                {relatedServices.map((rel) => {
+                  const relAcc = ACCENT[rel.accent] ?? ACCENT.orange
+                  return (
+                    <Link
+                      key={rel.slug}
+                      href={`/services/${rel.slug}`}
+                      style={{ display: "flex", flexDirection: "column", gap: 12, padding: 24, borderRadius: 20, border: "1.5px solid #EDE8E0", background: "#fff", textDecoration: "none" }}
+                    >
+                      <span style={{ fontSize: 24 }}>{rel.icon}</span>
+                      <div>
+                        <span className="ck-tag" style={{ background: relAcc.bg, color: relAcc.text, fontSize: 10, padding: "3px 8px", marginBottom: 8, display: "inline-block" }}>{relAcc.tag}</span>
+                        <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--ck-navy)", marginBottom: 4 }}>{rel.es.name}</h3>
+                        <p style={{ fontSize: 13, color: "var(--ck-slate)", lineHeight: 1.5 }}>{rel.es.tagline}</p>
+                      </div>
+                      <span style={{ marginTop: "auto", display: "flex", alignItems: "center", gap: 4, fontSize: 12, fontWeight: 600, color: acc.text }}>
+                        Ver servicio <ArrowRight size={12} />
+                      </span>
+                    </Link>
+                  )
+                })}
+              </div>
+            </div>
+          </section>
+        )}
+
+      </div>
+
       <HomepageCta />
     </MarketingLayout>
   )

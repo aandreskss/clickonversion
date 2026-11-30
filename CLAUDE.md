@@ -8,7 +8,7 @@ Build a growth operating system to help ClicKonversion acquire its first 3 clien
 ## Current Phase
 **Phase 9 — Marca v5 + SEO + CRM WhatsApp pages** 🚧 En progreso
 
-Identidad visual v5 completa (ONV isotipo). SyncLead con suscripciones PayPal reales. CV de Arnaldo en `/about/arnaldo`. CV de Yoli en `/about/yoli` (diseño propio `yo-*`, poses con fondo transparente, SEO + JSON-LD Person). CV de Abisai en `/about/abisai` (diseño propio `ab-*`, hero marino oscuro, casos Meta Ads, SEO + JSON-LD Person). Tarjetas del equipo completas con datos y fotos reales. Audit de seguridad completo (Next.js 16.4.5, CSP, bcrypt, admin role check, JSON-LD sanitizado). SEO técnico completo (OG image dinámica, apple-icon, manifest PWA, sitemap, robots). i18n standards aplicados. Páginas de servicios en español con CTAs WhatsApp y sección de servicios relacionados. 3 páginas dedicadas CRM WhatsApp (Callbell, Kommo, Manychat) con diseño brand v4 y navbar "CRM WhatsApp" dropdown.
+Identidad visual v5 completa (ONV isotipo). SyncLead con suscripciones PayPal reales. CV de Arnaldo en `/about/arnaldo`. CV de Yoli en `/about/yoli` (diseño propio `yo-*`, poses con fondo transparente, SEO + JSON-LD Person). CV de Abisai en `/about/abisai` (diseño propio `ab-*`, hero marino oscuro, casos Meta Ads, SEO + JSON-LD Person). Tarjetas del equipo completas con datos y fotos reales. Audit de seguridad completo (Next.js 16.4.5, CSP, bcrypt, admin role check, JSON-LD sanitizado). SEO técnico completo (OG image dinámica, apple-icon, manifest PWA, sitemap, robots). i18n standards aplicados. Páginas de servicios en español con CTAs WhatsApp y sección de servicios relacionados. 3 páginas dedicadas CRM WhatsApp (Callbell, Kommo, Manychat) con diseño brand v4 y navbar "CRM WhatsApp" dropdown. 7 páginas únicas de servicio (SEO, SEO local, Meta Ads, Google Ads, API de conversiones, Agentes IA, WhatsApp Business) con diseño propio `svc-*`, JSON-LD completo y 43/43 tests Playwright.
 
 **SEO Fase 1 completa (2026-11-26):** Estrategia 3 pilares implementada — SEO orgánico · Meta/Google Ads · Automatización IA WhatsApp. Homepage, servicios, navbar y sitemap reestructurados para que Google entienda el foco. 8 posts de blog publicados con internal linking a servicios. Deployed.
 
@@ -77,6 +77,13 @@ Los logos y el isotipo son SVG vectoriales en `/public/brand/`. **No editar `log
 - `service-rows.tsx` — Visualizaciones de servicios en `/servicios`.
 - `service-detail-layout.tsx` — Layout genérico v4 (ya no lo usan las páginas CRM; quedó sin importadores). No borrar.
 
+**`src/components/brand/svc/`** — Páginas únicas de servicio (SEO, Local SEO, Meta Ads, Google Ads, CAPI, IA, WhatsApp):
+- `svc.css` — Estilos propios (`sv-*` compartido + prefijos por página: `seo-`, `ls-`, `ma-`, `ga-`, `capi-`, `ai-`, `wa-`). No toca `brand.css`.
+- `svc-shared.tsx` — Piezas compartidas: `SvcJsonLd` (Service + FAQPage + BreadcrumbList), `SvcFaq` (acordeón `<details>`), `SvcPrices` (4 variantes), `SvcCrossLinks`, `SvcCta`.
+- `seo-page.tsx`, `local-seo-page.tsx`, `meta-ads-page.tsx`, `google-ads-page.tsx`, `capi-page.tsx`, `ai-agents-page.tsx`, `whatsapp-business-page.tsx` — una por servicio, ángulo y visual únicos.
+
+Cada página emite JSON-LD `Service` + `FAQPage` + `BreadcrumbList`. Mobile: `scroll-snap` en carruseles, CTAs a full-width en `.sv-ctas`. Referencia visual en `docs/handoff/paginas-servicios/capturas/`. Test suite: `src/e2e/svc-pages.spec.ts` (43 tests).
+
 **`src/components/brand/crm/`** — Páginas dedicadas Callbell, Kommo, Manychat:
 - `crm.css` — Estilos propios (prefijos `crm-`, `cb-`, `km-`, `mc-`). Se importa desde `crm-shared.tsx`, no toca `brand.css`.
 - `crm-shared.tsx` — Piezas compartidas: `CrmBreadcrumb`, `CrmJsonLd`, `CrmFaq` (acordeón `<details>`), `CrmPlans` (3 variantes: `tickets` / `columns` / `stack`), `CrmCrossLinks`. Los planes leen `service.es.plans` de `src/data/services.ts` — una sola fuente de verdad.
@@ -104,6 +111,7 @@ Cada página emite JSON-LD `Service` + `FAQPage` + `BreadcrumbList`. Mobile: car
 
 `src/components/marketing/navbar.tsx`:
 - `maxWidth: 1480px` — ampliado para que todos los items quepan en una línea.
+- **Servicios dropdown** (`ServiciosMenu`) — muestra los 7 servicios principales (SEO, SEO Local, Meta Ads, Google Ads, API de Conversiones, Agentes IA, WhatsApp Business) + enlace "Ver todos los servicios →". Se activa on hover.
 - **CRM WhatsApp dropdown** (`WhatsappCrmMenu`) — muestra Callbell, Kommo y Manychat; se activa on hover igual que `AppsMenu`. El trigger usa `<Link href="/servicios">` (no `<button>`) para respetar los estilos `.ck-navlink`. Iconos SVG ilustrativos (no emojis): burbuja con dos agentes (Callbell), barras de pipeline (Kommo), flujo ramificado (Manychat).
 - **Apps dropdown** (`AppsMenu`) — muestra SyncLead.
 - Hamburger visible desde `≤1024px`.
@@ -118,6 +126,13 @@ Cada página emite JSON-LD `Service` + `FAQPage` + `BreadcrumbList`. Mobile: car
 |------|--------|
 | `/` | ✅ Rediseñada v4 |
 | `/servicios` | ✅ Rediseñada v4 con ServiceRows |
+| `/servicios/seo` | ✅ Página única `svc/seo-page.tsx` — acento celeste `#D6EBFF` |
+| `/servicios/local-seo` | ✅ Página única `svc/local-seo-page.tsx` — acento menta `#D3F2E3` |
+| `/servicios/meta-ads` | ✅ Página única `svc/meta-ads-page.tsx` — acento durazno `#FFDCC7` |
+| `/servicios/google-ads` | ✅ Página única `svc/google-ads-page.tsx` — acento durazno + marino |
+| `/servicios/configuracion-api-de-conversiones` | ✅ Página única `svc/capi-page.tsx` — acento lavanda `#E4DEFF` |
+| `/servicios/ai-agents` | ✅ Página única `svc/ai-agents-page.tsx` — acento lavanda `#E4DEFF` |
+| `/servicios/whatsapp-business` | ✅ Página única `svc/whatsapp-business-page.tsx` — acento menta `#D3F2E3` |
 | `/servicios/[slug]` | ✅ Brand v4 (cream bg, ck-* classes). Tags color por categoría. Proceso en navy. Hero → Incluye → Proceso → Planes → FAQ → Relacionados |
 | `/servicios/callbell` | ✅ Página dedicada brand v4 (acento mint `#D3F2E3`) |
 | `/servicios/kommo` | ✅ Página dedicada brand v4 (acento lavanda `#E4DEFF`) |
@@ -239,6 +254,7 @@ Cada página emite JSON-LD `Service` + `FAQPage` + `BreadcrumbList`. Mobile: car
   - Blog multilenguaje: `BlogPost.lang` (`"es"` por defecto | `"pt-BR"`), `translations` (hreflang) y `updated` (dateModified / lastmod). Posts no españoles se ocultan del índice y de "Sigue leyendo"; la plantilla usa el mapa `UI` por idioma. Primera traducción: `/blog/api-de-conversoes-meta` (pt-BR) — mantener sincronizada con la versión en español
 - **Limpieza de calidad (2026-11-30):** `/resources` (todo "Próximamente") → 308 a `/blog` y fuera del footer; `/catalog` (catálogo viejo duplicado) → 308 a `/pricing`; `/book` y `/audit` (legacy en inglés) con `noindex, follow` y fuera del sitemap. CTAs de `/servicios/[slug]` ya no van a `/audit`: hero "Cotizar por WhatsApp" + "Ver planes y precios" (`#planes`), botón "Comenzar" de cada plan abre WhatsApp con el plan, y `homepage-cta.tsx` lleva a WhatsApp y `/pricing`
 - **Rediseño páginas de servicio `/servicios/[slug]` (2026-11-26):** Template reescrito completo al brand v4 (`ck-*`). Antes: fondo negro `#010E25`, clases Tailwind dark, `container-wide`. Ahora: fondo crema, `ck-wrap`/`ck-section`/`ck-btn`/`ck-plan`/`ck-tag`/`ck-check`. Tags de color por categoría: `[SEO]` sky `#D6EBFF`, `[IA]` lavanda `#E4DEFF`, `[ADS]` durazno `#FFDCC7`. Sección proceso en navy para contraste. Las 3 páginas CRM estáticas (callbell/kommo/manychat) **no se modificaron**. Mapa de accent en `ACCENT` record al tope del archivo.
+- **7 páginas únicas de servicio (2026-11-30):** Rutas estáticas con prioridad sobre `[slug]`. Componentes en `src/components/brand/svc/` con CSS propio `svc.css`. Cada página tiene ángulo, visual, secciones, precios y FAQ únicos. Navbar actualizado con `ServiciosMenu` dropdown que enlaza las 7 páginas. 43/43 tests Playwright pasan (`src/e2e/svc-pages.spec.ts`): scroll horizontal, CTAs hero móvil, FAQ acordeón, enlaces internos. Referencia visual en `docs/handoff/paginas-servicios/capturas/`.
 
 ---
 
@@ -721,7 +737,14 @@ SyncLeadPreview → CTA Lime
 |---|---|---|
 | `/` | ✅ | Homepage |
 | `/servicios` | ✅ | Catálogo de servicios con carrito |
-| `/servicios/[slug]` | ✅ | 19 páginas de servicio — español, WA CTA, relacionados |
+| `/servicios/seo` | ✅ | Página única svc — acento celeste, estática |
+| `/servicios/local-seo` | ✅ | Página única svc — acento menta, estática |
+| `/servicios/meta-ads` | ✅ | Página única svc — acento durazno, estática |
+| `/servicios/google-ads` | ✅ | Página única svc — acento durazno + marino, estática |
+| `/servicios/configuracion-api-de-conversiones` | ✅ | Página única svc — acento lavanda, estática |
+| `/servicios/ai-agents` | ✅ | Página única svc — acento lavanda, estática |
+| `/servicios/whatsapp-business` | ✅ | Página única svc — acento menta, estática |
+| `/servicios/[slug]` | ✅ | Resto de servicios — español, WA CTA, relacionados |
 | `/servicios/callbell` | ✅ | Callbell CRM — brand v4, estática |
 | `/servicios/kommo` | ✅ | Kommo CRM — brand v4, estática |
 | `/servicios/manychat` | ✅ | Manychat — brand v4, estática |

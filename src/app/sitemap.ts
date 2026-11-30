@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const PRIMARY_SLUGS = new Set([
     "seo", "local-seo", "technical-seo",
-    "meta-ads", "google-ads", "tiktok-ads",
+    "meta-ads", "google-ads", "tiktok-ads", "configuracion-api-de-conversiones",
     "ai-agents", "whatsapp-business",
   ])
 

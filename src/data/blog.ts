@@ -26,7 +26,7 @@ export const POSTS: BlogPost[] = [
     date: "2026-11-04",
     published: true,
     cover: { bg: "#010E25", fg: "#FFFFFF", glyph: "[CAPI]" },
-    relatedService: { slug: "analytics-tracking", href: "/servicios#tracking", name: "Configuración técnica y medición", desc: "Instalamos la API de conversiones, deduplicamos eventos y verificamos que todo llega correctamente a Meta." },
+    relatedService: { slug: "configuracion-api-de-conversiones", name: "API de conversiones y medición", desc: "Instalamos la API de conversiones, deduplicamos eventos y verificamos que todo llega correctamente a Meta." },
   },
   {
     slug: "seo-local-google-maps-ia",
@@ -86,7 +86,7 @@ export const POSTS: BlogPost[] = [
     date: "2026-11-12",
     published: true,
     cover: { bg: "#FE5C02", fg: "#010E25", glyph: "[PIXEL]" },
-    relatedService: { slug: "analytics-tracking", href: "/servicios#tracking", name: "Configuración técnica y medición", desc: "Instalamos el píxel de TikTok, configuramos los eventos clave y verificamos que llegan correctamente." },
+    relatedService: { slug: "configuracion-api-de-conversiones", name: "API de conversiones y medición", desc: "Instalamos el píxel de TikTok, configuramos los eventos clave y verificamos que llegan correctamente." },
   },
   {
     slug: "seo-tecnico-errores",

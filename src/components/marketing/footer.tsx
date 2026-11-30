@@ -11,7 +11,7 @@ const COLS = [
       { href: "/servicios#creativos", label: "Creación de anuncios" },
       { href: "/servicios#ia", label: "Agentes IA y automatización" },
       { href: "/servicios", label: "Webs, apps y landings" },
-      { href: "/servicios", label: "Configuración y medición" },
+      { href: "/servicios/configuracion-api-de-conversiones", label: "API de conversiones y medición" },
     ],
   },
   {

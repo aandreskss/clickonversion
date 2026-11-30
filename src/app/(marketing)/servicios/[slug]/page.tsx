@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!service) return {}
   const { es } = service
   return {
-    title: `${es.name} — ${es.tagline}`,
+    title: es.seoTitle ?? `${es.name} — ${es.tagline}`,
     description: es.description,
     alternates: { canonical: `${siteUrl}/servicios/${slug}` },
     openGraph: {

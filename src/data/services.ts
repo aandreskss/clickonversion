@@ -20,6 +20,8 @@ export interface ServicePlan {
 
 export interface ServiceContent {
   name: string
+  /** Optional <title> override when "name — tagline" is too long for search results (~60 chars). */
+  seoTitle?: string
   tagline: string
   description: string
   targetAudience: string
@@ -733,6 +735,114 @@ export const services: Service[] = [
       faq: [
         { q: "¿Necesito tener seguidores en TikTok?", a: "No. Los TikTok Ads llegan a usuarios independientemente de tu cantidad de seguidores. Sin embargo, tener presencia orgánica ayuda con los Spark Ads." },
         { q: "¿Qué industrias funcionan mejor en TikTok?", a: "Productos de consumo, belleza, fitness, alimentos, educación, entretenimiento y cada vez más B2B. Te diremos honestamente si TikTok no es el canal correcto para tu negocio." },
+      ],
+    },
+  },
+  {
+    // Prices are provisional placeholders — review before promoting the page.
+    slug: "configuracion-api-de-conversiones",
+    category: "paid-media",
+    accent: "warm",
+    icon: "📊",
+    en: {
+      name: "Conversions API & Tracking Setup",
+      seoTitle: "Meta Conversions API setup and ad tracking",
+      tagline: "Know exactly which ads bring you sales",
+      description:
+        "We set up the Meta Pixel and Conversions API, Google Ads conversions and GA4, and the TikTok Pixel — with deduplication and verification — so your campaigns learn from real sales, not guesses.",
+      targetAudience: "Businesses running (or about to run) Meta, Google or TikTok Ads that don't trust their numbers.",
+      included: [
+        "Meta Pixel + Conversions API (server-side)",
+        "Browser/server event deduplication with event_id",
+        "Google Ads conversions, enhanced conversions and GA4",
+        "TikTok Pixel and Events API",
+        "Standard events: Lead, Contact, Purchase and more",
+        "Verification in Events Manager and Tag Assistant",
+        "Written report of what was configured",
+      ],
+      notIncluded: ["Ad campaign management", "Website development or redesign"],
+      process: [
+        { step: "01", title: "Audit", description: "We review what is installed today, what fires twice and what never arrives." },
+        { step: "02", title: "Event map", description: "We define which actions matter for your business and how each platform should receive them." },
+        { step: "03", title: "Setup", description: "Pixels, Conversions API and conversions configured on your site, store or CRM." },
+        { step: "04", title: "Verification", description: "Test events, deduplication and match quality checked before we hand it over." },
+      ],
+      plans: [
+        {
+          name: "Meta",
+          price: "$150 one-time",
+          note: "One website or store",
+          features: ["Meta Pixel + Conversions API", "Up to 4 standard events", "Deduplication", "Test and verification"],
+        },
+        {
+          name: "Multichannel",
+          price: "$290 one-time",
+          note: "Meta, Google and TikTok",
+          features: ["Everything in Meta", "Google Ads conversions + GA4", "Enhanced conversions", "TikTok Pixel + Events API", "Up to 8 events"],
+        },
+        {
+          name: "Advanced",
+          price: "From $490",
+          note: "CRM, WhatsApp and offline sales",
+          features: ["Conversions from your CRM or WhatsApp", "Offline conversions", "Server-side tagging", "Callbell, Kommo or SyncLead integration"],
+        },
+      ],
+      faq: [
+        { q: "Is the pixel not enough?", a: "Not anymore. Ad blockers, Safari and iOS permissions stop many browser events. The Conversions API sends them from your server, so Meta sees sales the pixel misses." },
+        { q: "Will my conversions be counted twice?", a: "No. We send the same event_id from the browser and the server so Meta deduplicates them, and we verify it before handing over." },
+        { q: "Does it work with Shopify, WooCommerce or a custom site?", a: "Yes. We use the platform's native integration when it exists and a custom server-side setup when it doesn't." },
+        { q: "Can you measure sales that close on WhatsApp?", a: "Yes, in the Advanced plan: we send the event when the sale is marked in your CRM or WhatsApp tool." },
+      ],
+    },
+    es: {
+      name: "Configuración de la API de conversiones y medición",
+      seoTitle: "API de conversiones de Meta: configuración y medición",
+      tagline: "Sabe exactamente qué anuncios te traen ventas",
+      description:
+        "Configuramos el píxel de Meta y la API de conversiones, las conversiones de Google Ads y GA4, y el píxel de TikTok, con deduplicación y verificación, para que tus campañas aprendan de ventas reales y no de suposiciones.",
+      targetAudience: "Negocios que pautan (o van a pautar) en Meta, Google o TikTok y no confían en sus números.",
+      included: [
+        "Píxel de Meta + API de conversiones (desde el servidor)",
+        "Deduplicación de eventos del navegador y del servidor con event_id",
+        "Conversiones de Google Ads, conversiones mejoradas y GA4",
+        "Píxel de TikTok y Events API",
+        "Eventos estándar: Lead, Contacto, Compra y más",
+        "Verificación en el Administrador de eventos y Tag Assistant",
+        "Informe escrito de todo lo configurado",
+      ],
+      notIncluded: ["Gestión de campañas publicitarias", "Desarrollo o rediseño de la web"],
+      process: [
+        { step: "01", title: "Revisión", description: "Vemos qué tienes instalado hoy, qué se dispara dos veces y qué nunca llega." },
+        { step: "02", title: "Mapa de eventos", description: "Definimos qué acciones importan en tu negocio y cómo debe recibirlas cada plataforma." },
+        { step: "03", title: "Configuración", description: "Píxeles, API de conversiones y conversiones configurados en tu web, tienda o CRM." },
+        { step: "04", title: "Verificación", description: "Probamos los eventos, la deduplicación y la calidad de coincidencia antes de entregarte todo." },
+      ],
+      plans: [
+        {
+          name: "Meta",
+          price: "$150 pago único",
+          note: "Un sitio web o tienda",
+          features: ["Píxel de Meta + API de conversiones", "Hasta 4 eventos estándar", "Deduplicación", "Prueba y verificación"],
+        },
+        {
+          name: "Multicanal",
+          price: "$290 pago único",
+          note: "Meta, Google y TikTok",
+          features: ["Todo lo del plan Meta", "Conversiones de Google Ads + GA4", "Conversiones mejoradas", "Píxel de TikTok + Events API", "Hasta 8 eventos"],
+        },
+        {
+          name: "Avanzado",
+          price: "Desde $490",
+          note: "CRM, WhatsApp y ventas offline",
+          features: ["Conversiones desde tu CRM o WhatsApp", "Conversiones offline", "Etiquetado desde el servidor", "Integración con Callbell, Kommo o SyncLead"],
+        },
+      ],
+      faq: [
+        { q: "¿No basta con el píxel?", a: "Ya no. Los bloqueadores de anuncios, Safari y los permisos de iPhone frenan muchos eventos del navegador. La API de conversiones los envía desde tu servidor, así Meta ve ventas que el píxel pierde." },
+        { q: "¿Se me van a contar las conversiones dos veces?", a: "No. Enviamos el mismo event_id desde el navegador y el servidor para que Meta los deduplique, y lo verificamos antes de entregarte." },
+        { q: "¿Funciona con Shopify, WooCommerce o una web a medida?", a: "Sí. Usamos la integración nativa de la plataforma cuando existe y una configuración desde el servidor cuando no." },
+        { q: "¿Pueden medir ventas que se cierran por WhatsApp?", a: "Sí, en el plan Avanzado: enviamos el evento cuando la venta se marca en tu CRM o herramienta de WhatsApp." },
+        { q: "¿Cuánto tarda la configuración?", a: "El plan Meta suele quedar listo en 2 a 3 días hábiles y el Multicanal en una semana, siempre que tengamos los accesos." },
       ],
     },
   },
@@ -1808,6 +1918,7 @@ export const NAV_SERVICES = {
     { slug: "google-ads", label: "Google Ads", labelEs: "Google Ads" },
     { slug: "meta-ads", label: "Meta Ads", labelEs: "Meta Ads" },
     { slug: "tiktok-ads", label: "TikTok Ads", labelEs: "TikTok Ads" },
+    { slug: "configuracion-api-de-conversiones", label: "Conversions API & Tracking", labelEs: "API de conversiones y medición" },
   ],
   automation: [
     { slug: "ai-agents", label: "AI Agents", labelEs: "Agentes IA" },

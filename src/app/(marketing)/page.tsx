@@ -31,7 +31,7 @@ const SERVICES = [
   { tag: "[IA]",       n: "03", bg: "#E4DEFF",  q: "«Me escriben de noche y nadie responde.»",  t: "Agentes IA y automatización",      d: "El agente de IA responde, califica y te pasa al cliente listo. Tú cierras la venta.",         href: "/servicios/ai-agents", primary: true },
   { tag: "[CHAT]",     n: "04", bg: "#D3F2E3",  q: "«Se me pierden los mensajes.»",             t: "WhatsApp y atención",              d: "WhatsApp Business, CRM y seguimiento para que ningún cliente se quede esperando.",             href: "/servicios/whatsapp-business" },
   { tag: "[DEV]",      n: "05", bg: "#010E25",  q: "«Mi web es lenta y no vende.»",             t: "Desarrollo web y apps",            d: "Páginas web, aplicaciones web, apps y landings optimizadas para convertir visitas en clientes.", href: "/servicios#dev",   dark: true },
-  { tag: "[TRACKING]", n: "06", bg: "#FFF8F0",  q: "«No sé de dónde vienen mis ventas.»",       t: "Configuración técnica y medición", d: "API de conversiones de Meta, píxel y conversiones en Google, Meta y TikTok Ads.",              href: "/servicios#tracking", line: true },
+  { tag: "[TRACKING]", n: "06", bg: "#FFF8F0",  q: "«No sé de dónde vienen mis ventas.»",       t: "Configuración técnica y medición", d: "API de conversiones de Meta, píxel y conversiones en Google, Meta y TikTok Ads.",              href: "/servicios/configuracion-api-de-conversiones", line: true },
 ]
 
 const STEPS = [

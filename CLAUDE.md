@@ -233,7 +233,8 @@ Cada página emite JSON-LD `Service` + `FAQPage` + `BreadcrumbList`. Mobile: car
   - `/terms` y `/privacy` → `noindex, follow` y fuera del sitemap. Eliminado el `canonical` raíz de `layout.tsx` (hacía que páginas sin canonical propio apuntaran a la home)
   - Blog: `relatedService.href` opcional; los posts con `analytics-tracking` y `web-development` (sin página propia → 404) ahora enlazan a `/servicios#tracking` y `/servicios#dev`. Post CAPI enlaza a `/servicios/meta-ads` y `/servicios/google-ads`
   - Home: tarjeta WhatsApp enlaza a `/servicios/whatsapp-business`
-  - Pendiente: crear página dedicada de medición/tracking (CAPI, píxel, conversiones Google/TikTok) — es el tema con más impresiones
+  - Nueva página `/servicios/configuracion-api-de-conversiones` (categoría `paid-media`): píxel + CAPI de Meta, conversiones Google Ads/GA4, píxel TikTok. **Precios provisionales** ($150 Meta / $290 Multicanal / desde $490 Avanzado) — revisar con Arnaldo. Enlazada desde home (tarjeta TRACKING), hub `/servicios#tracking`, footer, posts CAPI y TikTok, y relacionados de Meta/Google/TikTok Ads. Prioridad 0.9 en sitemap
+  - `ServiceContent.seoTitle` opcional: reemplaza el `<title>` cuando "name — tagline" pasa de ~60 caracteres
 - **Rediseño páginas de servicio `/servicios/[slug]` (2026-11-26):** Template reescrito completo al brand v4 (`ck-*`). Antes: fondo negro `#010E25`, clases Tailwind dark, `container-wide`. Ahora: fondo crema, `ck-wrap`/`ck-section`/`ck-btn`/`ck-plan`/`ck-tag`/`ck-check`. Tags de color por categoría: `[SEO]` sky `#D6EBFF`, `[IA]` lavanda `#E4DEFF`, `[ADS]` durazno `#FFDCC7`. Sección proceso en navy para contraste. Las 3 páginas CRM estáticas (callbell/kommo/manychat) **no se modificaron**. Mapa de accent en `ACCENT` record al tope del archivo.
 
 ---

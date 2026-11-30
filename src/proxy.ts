@@ -8,14 +8,17 @@ export const proxy = auth((request) => {
   // ── Admin panel — /admin ─────────────────────────────────────────────────
   // Requires active session AND an internal admin role (not just portal client)
   const adminRole = (session?.user as { adminRole?: string } | undefined)?.adminRole
-  if (path.startsWith("/admin") && (!session || !adminRole)) {
+  const isAdminPath = path === "/admin" || path.startsWith("/admin/")
+  if (isAdminPath && (!session || !adminRole)) {
     const loginUrl = new URL("/login", nextUrl)
     loginUrl.searchParams.set("next", path)
     return NextResponse.redirect(loginUrl)
   }
 
   // ── CRM — /app ───────────────────────────────────────────────────────────
-  if (path.startsWith("/app") && !session) {
+  // Match /app and /app/* only — NOT /apps (public SyncLead marketing pages).
+  const isCrmPath = path === "/app" || path.startsWith("/app/")
+  if (isCrmPath && !session) {
     const loginUrl = new URL("/login", nextUrl)
     loginUrl.searchParams.set("next", path)
     return NextResponse.redirect(loginUrl)
@@ -36,7 +39,7 @@ export const proxy = auth((request) => {
   const isPortalAuthPage = portalAuthPaths.some((p) => path.startsWith(p))
   const isPortalAcceptPage = path.startsWith("/portal/accept-invite")
 
-  if (path.startsWith("/portal") && !isPortalAuthPage && !isPortalAcceptPage && !session) {
+  if ((path === "/portal" || path.startsWith("/portal/")) && !isPortalAuthPage && !isPortalAcceptPage && !session) {
     const loginUrl = new URL("/portal/login", nextUrl)
     loginUrl.searchParams.set("next", path)
     return NextResponse.redirect(loginUrl)

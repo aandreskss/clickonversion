@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ])
 
   const serviceEntries: MetadataRoute.Sitemap = services.map((s) => ({
-    url: `${siteUrl}/services/${s.slug}`,
+    url: `${siteUrl}/servicios/${s.slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority: PRIMARY_SLUGS.has(s.slug) ? 0.9 : 0.6,
@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: siteUrl,               lastModified: new Date(), changeFrequency: "weekly",  priority: 1.0 },
-    { url: `${siteUrl}/services`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${siteUrl}/servicios`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
     ...serviceEntries,
     { url: `${siteUrl}/pricing`,  lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/apps`,     lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
@@ -46,7 +46,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/blog`,     lastModified: new Date(), changeFrequency: "weekly",  priority: 0.7 },
     ...POSTS.filter((p) => p.published).map((p) => ({ url: `${siteUrl}/blog/${p.slug}`, lastModified: new Date(p.date), changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${siteUrl}/resources`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
-    { url: `${siteUrl}/privacy`,  lastModified: new Date(), changeFrequency: "yearly",  priority: 0.3 },
-    { url: `${siteUrl}/terms`,    lastModified: new Date(), changeFrequency: "yearly",  priority: 0.3 },
   ]
 }

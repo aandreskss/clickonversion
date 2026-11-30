@@ -31,13 +31,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!service) return {}
   const { es } = service
   return {
-    title: `${es.name} — ${es.tagline} | ClicKonversion`,
+    title: `${es.name} — ${es.tagline}`,
     description: es.description,
-    alternates: { canonical: `${siteUrl}/services/${slug}` },
+    alternates: { canonical: `${siteUrl}/servicios/${slug}` },
     openGraph: {
       title: `${es.name} | ClicKonversion`,
       description: es.tagline,
-      url: `${siteUrl}/services/${slug}`,
+      url: `${siteUrl}/servicios/${slug}`,
       siteName: "ClicKonversion",
       locale: "es_419",
       type: "website",
@@ -53,7 +53,7 @@ export default async function ServiceSlugPage({ params }: Props) {
   const content = service.es
   const acc = ACCENT[service.accent] ?? ACCENT.orange
 
-  const serviceUrl = `${siteUrl}/services/${slug}`
+  const serviceUrl = `${siteUrl}/servicios/${slug}`
 
   const relatedServices = getServicesByCategory(service.category)
     .filter((s) => s.slug !== slug)
@@ -80,7 +80,7 @@ export default async function ServiceSlugPage({ params }: Props) {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Inicio", item: siteUrl },
-      { "@type": "ListItem", position: 2, name: "Servicios", item: `${siteUrl}/services` },
+      { "@type": "ListItem", position: 2, name: "Servicios", item: `${siteUrl}/servicios` },
       { "@type": "ListItem", position: 3, name: content.name, item: serviceUrl },
     ],
   }
@@ -109,7 +109,7 @@ export default async function ServiceSlugPage({ params }: Props) {
 
             {/* Breadcrumb */}
             <nav aria-label="Migas de pan" style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "var(--ck-slate)" }}>
-              <Link href="/services" style={{ color: "var(--ck-slate)", textDecoration: "none" }}>Servicios</Link>
+              <Link href="/servicios" style={{ color: "var(--ck-slate)", textDecoration: "none" }}>Servicios</Link>
               <span>/</span>
               <span style={{ color: "var(--ck-body)" }}>{content.name}</span>
             </nav>
@@ -310,7 +310,7 @@ export default async function ServiceSlugPage({ params }: Props) {
                   return (
                     <Link
                       key={rel.slug}
-                      href={`/services/${rel.slug}`}
+                      href={`/servicios/${rel.slug}`}
                       style={{ display: "flex", flexDirection: "column", gap: 12, padding: 24, borderRadius: 20, border: "1.5px solid #EDE8E0", background: "#fff", textDecoration: "none" }}
                     >
                       <span style={{ fontSize: 24 }}>{rel.icon}</span>

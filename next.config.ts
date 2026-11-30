@@ -39,6 +39,21 @@ const nextConfig: NextConfig = {
           { key: "X-DNS-Prefetch-Control",     value: "on" },
         ],
       },
+      // Private areas: send noindex as a header too, so it also applies to
+      // auth redirects and non-HTML responses under these paths.
+      ...["/portal/:path*", "/app/:path*", "/admin/:path*", "/login"].map((source) => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      })),
+    ];
+  },
+
+  // Service pages moved from /services to /servicios (Spanish URLs for LATAM SEO).
+  // Permanent redirects keep any discovered or linked old URLs working.
+  async redirects() {
+    return [
+      { source: "/services",          destination: "/servicios",          permanent: true },
+      { source: "/services/:path*",   destination: "/servicios/:path*",   permanent: true },
     ];
   },
 

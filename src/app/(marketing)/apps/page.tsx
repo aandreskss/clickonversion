@@ -76,7 +76,7 @@ export default function AppsPage() {
             <span className="ck-mono" style={{ fontSize: 12, letterSpacing: ".08em", color: "#8A3300" }}>[DEV] · A MEDIDA</span>
             <h2 style={{ fontSize: "clamp(28px, 3vw, 40px)" }}>¿Necesitas una app propia?</h2>
             <p style={{ color: "#3A4158" }}>Construimos aplicaciones web y apps a medida para tu operación, como hicimos con SyncLead.</p>
-            <Link className="ck-btn ck-btn-dark" style={{ alignSelf: "flex-start" }} href="/services#dev">Ver desarrollo a medida →</Link>
+            <Link className="ck-btn ck-btn-dark" style={{ alignSelf: "flex-start" }} href="/servicios#dev">Ver desarrollo a medida →</Link>
           </div>
         </div>
       </section>

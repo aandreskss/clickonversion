@@ -6,12 +6,12 @@ const COLS = [
   {
     title: "SERVICIOS",
     links: [
-      { href: "/services#seo", label: "SEO local y técnico" },
-      { href: "/services#ads", label: "Meta, Google y TikTok Ads" },
-      { href: "/services#creativos", label: "Creación de anuncios" },
-      { href: "/services#ia", label: "Agentes IA y automatización" },
-      { href: "/services", label: "Webs, apps y landings" },
-      { href: "/services", label: "Configuración y medición" },
+      { href: "/servicios#seo", label: "SEO local y técnico" },
+      { href: "/servicios#ads", label: "Meta, Google y TikTok Ads" },
+      { href: "/servicios#creativos", label: "Creación de anuncios" },
+      { href: "/servicios#ia", label: "Agentes IA y automatización" },
+      { href: "/servicios", label: "Webs, apps y landings" },
+      { href: "/servicios", label: "Configuración y medición" },
     ],
   },
   {

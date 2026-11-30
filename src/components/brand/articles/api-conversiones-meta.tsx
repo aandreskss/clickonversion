@@ -61,6 +61,7 @@ export function ApiConversionesMeta() {
         <li>Personas que cierran la página antes de que cargue el píxel.</li>
       </ul>
       <p>Cada evento perdido es una venta que tus anuncios no ven. Y si no la ven, no aprenden de ella.</p>
+      <p>Por eso, cuando gestionamos <Link href="/servicios/meta-ads">campañas de Meta Ads</Link>, el píxel y la API de conversiones se configuran antes de invertir el primer dólar. Lo mismo pasa en <Link href="/servicios/google-ads">Google Ads</Link>: sin el seguimiento de conversiones bien hecho, el algoritmo optimiza a ciegas.</p>
 
       <h2 id="diferencias">Píxel vs. API de conversiones: diferencias</h2>
       <div style={{ marginTop: 22, overflowX: "auto", border: "1.5px solid #010E25", borderRadius: 22, background: "#fff" }}>
@@ -117,7 +118,7 @@ export function ApiConversionesMeta() {
           <h3 style={{ margin: 0, fontSize: 28, color: "#fff" }}>Lo configuramos por ti: píxel, API, deduplicación y prueba.</h3>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-          <Link className="ck-btn ck-btn-primary on-dark" href="/pricing">Ver precio ↗</Link>
+          <Link className="ck-btn ck-btn-primary on-dark" href="/servicios#tracking">Ver el servicio ↗</Link>
           <a className="ck-btn ck-btn-wa" href={waLink("Hola, quiero configurar la API de conversiones")} target="_blank" rel="noopener noreferrer"><span className="ck-dot" />Preguntar</a>
         </div>
       </div>

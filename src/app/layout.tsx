@@ -133,9 +133,6 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "ClicKonversion" }],
   creator: "ClicKonversion",
-  alternates: {
-    canonical: siteUrl,
-  },
   openGraph: {
     type: "website",
     locale: "es_419",

@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { ManychatPage } from "@/components/brand/crm/manychat-page"
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.clickonversion.com"
-const url = `${siteUrl}/services/manychat`
+const url = `${siteUrl}/servicios/manychat`
 
 export const metadata: Metadata = {
   title: { absolute: "Implementación de Manychat: automatiza comentarios y DMs de Instagram | ClicKonversion" },

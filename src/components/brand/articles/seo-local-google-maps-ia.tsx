@@ -136,7 +136,7 @@ export function SeoLocalGoogleMapsIa() {
           <h3 style={{ margin: 0, fontSize: 28, color: "#fff" }}>Auditamos tu presencia local y la optimizamos de raíz.</h3>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-          <Link className="ck-btn ck-btn-primary on-dark" href="/services/local-seo">Ver servicio ↗</Link>
+          <Link className="ck-btn ck-btn-primary on-dark" href="/servicios/local-seo">Ver servicio ↗</Link>
           <a className="ck-btn ck-btn-wa" href={waLink("Hola, quiero mejorar mi SEO local y aparecer en Google Maps")} target="_blank" rel="noopener noreferrer"><span className="ck-dot" />Preguntar</a>
         </div>
       </div>

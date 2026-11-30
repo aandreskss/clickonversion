@@ -8,7 +8,7 @@ import { OnboardingForm } from "@/components/onboarding/onboarding-form"
 import { MarketingLayout } from "@/components/marketing/marketing-layout"
 
 export const metadata: Metadata = {
-  title:   "Onboarding — ClicKonversion",
+  title:   "Onboarding",
   robots:  { index: false },
 }
 

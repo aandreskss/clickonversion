@@ -3,7 +3,7 @@ import { ArrowRight, Calendar } from "lucide-react"
 
 export function HomepageCta() {
   return (
-    <section className="py-24 bg-[#010E25]" aria-label="Get started">
+    <section className="py-24 bg-[#010E25]" aria-label="Empieza aquí">
       <div className="container-wide">
         <div
           className="relative rounded-3xl overflow-hidden p-12 md:p-16 text-center"
@@ -23,11 +23,11 @@ export function HomepageCta() {
           {/* Top badge */}
           <div className="relative inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FE5C02]/10 border border-[#FE5C02]/20 text-[#FE5C02] text-xs font-semibold mb-8">
             <span className="w-1.5 h-1.5 rounded-full bg-[#FE5C02] animate-pulse" />
-            Free — no commitment required
+            Gratis y sin compromiso
           </div>
 
           <h2 className="relative font-display text-[clamp(2rem,5vw,3.5rem)] font-extrabold text-white leading-tight mb-5 max-w-2xl mx-auto">
-            Ready to get more customers from{" "}
+            ¿Listo para conseguir más clientes desde{" "}
             <span
               style={{
                 background: "linear-gradient(135deg, #78E6B3 0%, #7885FF 100%)",
@@ -36,14 +36,14 @@ export function HomepageCta() {
                 backgroundClip: "text",
               }}
             >
-              every channel?
+              cada canal?
             </span>
           </h2>
 
           <p className="relative text-[#7A8799] text-lg max-w-xl mx-auto mb-10">
-            Start with a free audit. We review your search presence, Meta Ads account,
-            WhatsApp setup, and automation stack — then deliver a prioritized action plan
-            specific to your business.
+            Empieza con una auditoría gratuita. Revisamos cómo apareces en Google, tu cuenta de Meta Ads,
+            tu WhatsApp y tus automatizaciones, y te entregamos un plan de acción priorizado
+            para tu negocio.
           </p>
 
           <div className="relative flex flex-wrap items-center justify-center gap-4">
@@ -51,7 +51,7 @@ export function HomepageCta() {
               href="/audit"
               className="inline-flex items-center gap-2 px-8 py-4 bg-[#FE5C02] text-white font-semibold rounded-xl hover:bg-[#C94400] transition-all duration-150 active:scale-[0.98] text-base shadow-lg shadow-[#FE5C02]/25"
             >
-              Get a Free Audit
+              Pedir auditoría gratuita
               <ArrowRight size={18} />
             </Link>
             <Link
@@ -59,12 +59,12 @@ export function HomepageCta() {
               className="inline-flex items-center gap-2 px-8 py-4 text-[#A8B3C0] font-semibold rounded-xl border border-white/10 hover:text-white hover:border-white/20 hover:bg-white/5 transition-all duration-150 text-base"
             >
               <Calendar size={16} />
-              Book a Strategy Call
+              Agendar una llamada
             </Link>
           </div>
 
           <p className="relative mt-8 text-xs text-[#4E5D6E]">
-            Available in English and Spanish · Responds within 4 business hours
+            Atendemos en español e inglés · Respondemos en menos de 4 horas hábiles
           </p>
         </div>
       </div>

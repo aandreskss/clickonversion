@@ -3,7 +3,8 @@ import { MarketingLayout }  from "@/components/marketing/marketing-layout"
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  robots: { index: true, follow: false },
+  // Legal page: keep it out of search results but let crawlers follow its links.
+  robots: { index: false, follow: true },
 }
 
 export default function PrivacyPage() {

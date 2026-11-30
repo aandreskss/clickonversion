@@ -4,7 +4,7 @@ import { MeetingTypeCard } from "@/components/booking/meeting-type-card"
 import { MarketingLayout } from "@/components/marketing/marketing-layout"
 
 export const metadata: Metadata = {
-  title: "Book a Session — ClicKonversion",
+  title: "Book a Session",
   description: "Schedule a free growth audit, advisory session, or project check-in with the ClicKonversion team.",
 }
 

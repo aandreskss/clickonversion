@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { CallbellPage } from "@/components/brand/crm/callbell-page"
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.clickonversion.com"
-const url = `${siteUrl}/services/callbell`
+const url = `${siteUrl}/servicios/callbell`
 
 export const metadata: Metadata = {
   title: { absolute: "Implementación de Callbell: WhatsApp multiagente para tu equipo | ClicKonversion" },

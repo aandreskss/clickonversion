@@ -88,7 +88,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
               <ShoppingCart size={32} className="text-[#4E5D6E]" />
               <p className="text-sm text-[#4E5D6E]">Your cart is empty.</p>
               <Link
-                href="/services"
+                href="/servicios"
                 onClick={onClose}
                 className="text-sm text-[#78E6B3] font-semibold hover:underline"
               >

@@ -11,7 +11,8 @@ export interface BlogPost {
   date: string
   published: boolean
   cover: { bg: string; fg: string; glyph: string }
-  relatedService: { slug: string; name: string; desc: string }
+  /** `href` overrides the default `/servicios/${slug}` link (e.g. a hub anchor when there is no dedicated page). */
+  relatedService: { slug: string; name: string; desc: string; href?: string }
 }
 
 export const POSTS: BlogPost[] = [
@@ -25,7 +26,7 @@ export const POSTS: BlogPost[] = [
     date: "2026-11-04",
     published: true,
     cover: { bg: "#010E25", fg: "#FFFFFF", glyph: "[CAPI]" },
-    relatedService: { slug: "analytics-tracking", name: "Configuración técnica y medición", desc: "Instalamos la API de conversiones, deduplicamos eventos y verificamos que todo llega correctamente a Meta." },
+    relatedService: { slug: "analytics-tracking", href: "/servicios#tracking", name: "Configuración técnica y medición", desc: "Instalamos la API de conversiones, deduplicamos eventos y verificamos que todo llega correctamente a Meta." },
   },
   {
     slug: "seo-local-google-maps-ia",
@@ -73,7 +74,7 @@ export const POSTS: BlogPost[] = [
     date: "2026-11-11",
     published: true,
     cover: { bg: "#FFF8F0", fg: "#010E25", glyph: "[LANDING]" },
-    relatedService: { slug: "web-development", name: "Desarrollo web", desc: "Diseñamos y desarrollamos tu web o landing optimizada para convertir visitas en clientes." },
+    relatedService: { slug: "web-development", href: "/servicios#dev", name: "Desarrollo web", desc: "Diseñamos y desarrollamos tu web o landing optimizada para convertir visitas en clientes." },
   },
   {
     slug: "pixel-de-tiktok",
@@ -85,7 +86,7 @@ export const POSTS: BlogPost[] = [
     date: "2026-11-12",
     published: true,
     cover: { bg: "#FE5C02", fg: "#010E25", glyph: "[PIXEL]" },
-    relatedService: { slug: "analytics-tracking", name: "Configuración técnica y medición", desc: "Instalamos el píxel de TikTok, configuramos los eventos clave y verificamos que llegan correctamente." },
+    relatedService: { slug: "analytics-tracking", href: "/servicios#tracking", name: "Configuración técnica y medición", desc: "Instalamos el píxel de TikTok, configuramos los eventos clave y verificamos que llegan correctamente." },
   },
   {
     slug: "seo-tecnico-errores",

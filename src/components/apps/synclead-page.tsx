@@ -191,7 +191,7 @@ export function SyncLeadPage({ app, cancelled = false }: { app: App; cancelled?:
               <span className="ck-hand" style={{ fontSize: 28, color: "#C94400" }}>¿contratas Meta Ads o automatización con nosotros?</span>
               <h2 style={{ fontSize: "clamp(30px, 3.6vw, 46px)" }}>SyncLead viene incluido con nuestros servicios de Meta Ads y automatización.</h2>
             </div>
-            <Link className="ck-btn ck-btn-dark" href="/services#ads">Ver servicios →</Link>
+            <Link className="ck-btn ck-btn-dark" href="/servicios#ads">Ver servicios →</Link>
           </div>
         </section>
       )}

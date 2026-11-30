@@ -69,6 +69,7 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post || !article) notFound()
   const { Body, toc, faqs } = article
   const sidebar = CAT_SIDEBAR[post.cat]
+  const serviceHref = post.relatedService.href ?? `/servicios/${post.relatedService.slug}`
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -83,7 +84,7 @@ export default async function BlogPostPage({ params }: Props) {
         publisher: { "@id": `${siteUrl}/#organization` },
         mainEntityOfPage: `${siteUrl}/blog/${post.slug}`,
         inLanguage: "es",
-        about: { "@type": "Service", name: post.relatedService.name, url: `${siteUrl}/services/${post.relatedService.slug}` },
+        about: { "@type": "Service", name: post.relatedService.name, url: `${siteUrl}${serviceHref}` },
       },
       {
         "@type": "BreadcrumbList",
@@ -159,7 +160,7 @@ export default async function BlogPostPage({ params }: Props) {
             <p style={{ fontSize: 15, color: "#2A3147" }}>{post.relatedService.desc}</p>
             <Link
               className="ck-btn ck-btn-primary"
-              href={`/services/${post.relatedService.slug}`}
+              href={serviceHref}
               style={{ minHeight: 46, fontSize: 15 }}
             >
               Ver el servicio ↗
@@ -182,7 +183,7 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
             <Link
               className="ck-btn ck-btn-primary"
-              href={`/services/${post.relatedService.slug}`}
+              href={serviceHref}
               style={{ flexShrink: 0 }}
             >
               Ver el servicio ↗

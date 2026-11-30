@@ -7,8 +7,8 @@ import { useCart } from "@/components/shop/cart-provider"
 import { waLink } from "@/lib/whatsapp"
 
 const NAV_LINKS = [
-  { key: "services", href: "/services", label: "Servicios" },
-  { key: "crm-whatsapp", href: "/services", label: "IA + WhatsApp" },
+  { key: "services", href: "/servicios", label: "Servicios" },
+  { key: "crm-whatsapp", href: "/servicios", label: "IA + WhatsApp" },
   { key: "pricing", href: "/pricing", label: "Precios" },
   { key: "projects", href: "/projects", label: "Proyectos" },
   { key: "apps", href: "/apps", label: "Apps" },
@@ -94,7 +94,7 @@ function WhatsappCrmMenu({ active }: { active: boolean }) {
   return (
     <div ref={ref} className="ck-dd" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
       <Link
-        href="/services#ia"
+        href="/servicios#ia"
         className="ck-navlink ck-dd-btn"
         aria-current={active ? "page" : undefined}
         aria-expanded={open}
@@ -107,7 +107,7 @@ function WhatsappCrmMenu({ active }: { active: boolean }) {
       {open && (
         <div className="ck-dd-panel">
           {/* Agentes IA — estrella principal */}
-          <Link href="/services/ai-agents" className="ck-dd-item" onClick={() => setOpen(false)}>
+          <Link href="/servicios/ai-agents" className="ck-dd-item" onClick={() => setOpen(false)}>
             <span className="ck-dd-icon" aria-hidden="true" style={{ background: "#E4DEFF" }}>
               <svg viewBox="0 0 24 24" width={22} height={22} fill="none" stroke="#010E25" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="3" />
@@ -120,7 +120,7 @@ function WhatsappCrmMenu({ active }: { active: boolean }) {
             </span>
           </Link>
           {/* WhatsApp Business */}
-          <Link href="/services/whatsapp-business" className="ck-dd-item" onClick={() => setOpen(false)}>
+          <Link href="/servicios/whatsapp-business" className="ck-dd-item" onClick={() => setOpen(false)}>
             <span className="ck-dd-icon" aria-hidden="true" style={{ background: "#D3F2E3" }}>
               <svg viewBox="0 0 24 24" width={22} height={22} fill="none" stroke="#010E25" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
@@ -134,7 +134,7 @@ function WhatsappCrmMenu({ active }: { active: boolean }) {
           <div style={{ height: 1, background: "rgba(1,14,37,.1)", margin: "4px 0" }} />
           <span className="ck-mono" style={{ fontSize: 11, color: "#5A6178", padding: "4px 12px" }}>HERRAMIENTAS CRM</span>
           {/* Callbell */}
-          <Link href="/services/callbell" className="ck-dd-item" onClick={() => setOpen(false)}>
+          <Link href="/servicios/callbell" className="ck-dd-item" onClick={() => setOpen(false)}>
             <span className="ck-dd-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width={22} height={22} fill="none" stroke="#010E25" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
@@ -148,7 +148,7 @@ function WhatsappCrmMenu({ active }: { active: boolean }) {
             </span>
           </Link>
           {/* Kommo */}
-          <Link href="/services/kommo" className="ck-dd-item" onClick={() => setOpen(false)}>
+          <Link href="/servicios/kommo" className="ck-dd-item" onClick={() => setOpen(false)}>
             <span className="ck-dd-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width={22} height={22} fill="none" stroke="#010E25" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
                 <rect x="2" y="4" width="5" height="16" rx="1.5" />
@@ -162,7 +162,7 @@ function WhatsappCrmMenu({ active }: { active: boolean }) {
             </span>
           </Link>
           {/* Manychat */}
-          <Link href="/services/manychat" className="ck-dd-item" onClick={() => setOpen(false)}>
+          <Link href="/servicios/manychat" className="ck-dd-item" onClick={() => setOpen(false)}>
             <span className="ck-dd-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width={22} height={22} fill="none" stroke="#010E25" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="4" cy="12" r="2" />
@@ -180,7 +180,7 @@ function WhatsappCrmMenu({ active }: { active: boolean }) {
             </span>
           </Link>
           <div style={{ height: 1, background: "rgba(1,14,37,.1)", margin: "4px 0" }} />
-          <Link href="/services#ia" className="ck-dd-item ck-dd-sub" onClick={() => setOpen(false)}>
+          <Link href="/servicios#ia" className="ck-dd-item ck-dd-sub" onClick={() => setOpen(false)}>
             Ver todos los servicios de IA <span className="ck-arrow">→</span>
           </Link>
         </div>
@@ -260,9 +260,9 @@ export function Navbar({ active }: NavbarProps) {
                 )}
                 {l.key === "crm-whatsapp" && (
                   <>
-                    <Link href="/services/callbell" className="ck-navlink" style={{ fontSize: 16, paddingLeft: 32 }} onClick={() => setOpen(false)}>↳ Callbell CRM</Link>
-                    <Link href="/services/kommo" className="ck-navlink" style={{ fontSize: 16, paddingLeft: 32 }} onClick={() => setOpen(false)}>↳ Kommo CRM</Link>
-                    <Link href="/services/manychat" className="ck-navlink" style={{ fontSize: 16, paddingLeft: 32 }} onClick={() => setOpen(false)}>↳ Manychat</Link>
+                    <Link href="/servicios/callbell" className="ck-navlink" style={{ fontSize: 16, paddingLeft: 32 }} onClick={() => setOpen(false)}>↳ Callbell CRM</Link>
+                    <Link href="/servicios/kommo" className="ck-navlink" style={{ fontSize: 16, paddingLeft: 32 }} onClick={() => setOpen(false)}>↳ Kommo CRM</Link>
+                    <Link href="/servicios/manychat" className="ck-navlink" style={{ fontSize: 16, paddingLeft: 32 }} onClick={() => setOpen(false)}>↳ Manychat</Link>
                   </>
                 )}
               </div>

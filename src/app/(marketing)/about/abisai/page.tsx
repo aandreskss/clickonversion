@@ -9,7 +9,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.clickonversion.
 const url = `${siteUrl}/about/abisai`
 
 export const metadata: Metadata = {
-  title: "Abisai Pérez — Meta Ads, redes sociales y landing pages | ClicKonversion",
+  title: "Abisai Pérez — Meta Ads, redes sociales y landing pages",
   description: "Abisai Pérez, licenciado en Mercadeo: campañas en Meta Ads y TikTok, gestión de redes y landing pages. 6+ años con Savaya, 64+ campañas, 9,04M+ impresiones. Cofundador de ClicKonversion.",
   alternates: { canonical: url },
   openGraph: {

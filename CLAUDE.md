@@ -74,7 +74,7 @@ Los logos y el isotipo son SVG vectoriales en `/public/brand/`. **No editar `log
 - `team-grid.tsx` — Grid del equipo (datos en `src/data/team.ts`).
 - `pricing-packages.tsx` — 3 planes hardcodeados + `PackageBuilder` (arma tu paquete con descuento por volumen sobre `SERVICES`).
 - `projects-grid.tsx`, `blog-list.tsx`, `articles/*` — Portfolio y blog.
-- `service-rows.tsx` — Visualizaciones de servicios en `/services`.
+- `service-rows.tsx` — Visualizaciones de servicios en `/servicios`.
 - `service-detail-layout.tsx` — Layout genérico v4 (ya no lo usan las páginas CRM; quedó sin importadores). No borrar.
 
 **`src/components/brand/crm/`** — Páginas dedicadas Callbell, Kommo, Manychat:
@@ -104,7 +104,7 @@ Cada página emite JSON-LD `Service` + `FAQPage` + `BreadcrumbList`. Mobile: car
 
 `src/components/marketing/navbar.tsx`:
 - `maxWidth: 1480px` — ampliado para que todos los items quepan en una línea.
-- **CRM WhatsApp dropdown** (`WhatsappCrmMenu`) — muestra Callbell, Kommo y Manychat; se activa on hover igual que `AppsMenu`. El trigger usa `<Link href="/services">` (no `<button>`) para respetar los estilos `.ck-navlink`. Iconos SVG ilustrativos (no emojis): burbuja con dos agentes (Callbell), barras de pipeline (Kommo), flujo ramificado (Manychat).
+- **CRM WhatsApp dropdown** (`WhatsappCrmMenu`) — muestra Callbell, Kommo y Manychat; se activa on hover igual que `AppsMenu`. El trigger usa `<Link href="/servicios">` (no `<button>`) para respetar los estilos `.ck-navlink`. Iconos SVG ilustrativos (no emojis): burbuja con dos agentes (Callbell), barras de pipeline (Kommo), flujo ramificado (Manychat).
 - **Apps dropdown** (`AppsMenu`) — muestra SyncLead.
 - Hamburger visible desde `≤1024px`.
 - En `≤1360px` los navlinks reducen a `padding: 11px; font-size: 15.5px`.
@@ -117,11 +117,11 @@ Cada página emite JSON-LD `Service` + `FAQPage` + `BreadcrumbList`. Mobile: car
 | Ruta | Estado |
 |------|--------|
 | `/` | ✅ Rediseñada v4 |
-| `/services` | ✅ Rediseñada v4 con ServiceRows |
-| `/services/[slug]` | ✅ Brand v4 (cream bg, ck-* classes). Tags color por categoría. Proceso en navy. Hero → Incluye → Proceso → Planes → FAQ → Relacionados |
-| `/services/callbell` | ✅ Página dedicada brand v4 (acento mint `#D3F2E3`) |
-| `/services/kommo` | ✅ Página dedicada brand v4 (acento lavanda `#E4DEFF`) |
-| `/services/manychat` | ✅ Página dedicada brand v4 (acento peach `#FFDCC7`) |
+| `/servicios` | ✅ Rediseñada v4 con ServiceRows |
+| `/servicios/[slug]` | ✅ Brand v4 (cream bg, ck-* classes). Tags color por categoría. Proceso en navy. Hero → Incluye → Proceso → Planes → FAQ → Relacionados |
+| `/servicios/callbell` | ✅ Página dedicada brand v4 (acento mint `#D3F2E3`) |
+| `/servicios/kommo` | ✅ Página dedicada brand v4 (acento lavanda `#E4DEFF`) |
+| `/servicios/manychat` | ✅ Página dedicada brand v4 (acento peach `#FFDCC7`) |
 | `/pricing` | ✅ Paquetes hardcodeados + PackageBuilder |
 | `/about` | ✅ Rediseñada v4 |
 | `/about/arnaldo` | ✅ CV personal — diseño propio `cv-*`, SEO + JSON-LD Person |
@@ -185,7 +185,7 @@ Cada página emite JSON-LD `Service` + `FAQPage` + `BreadcrumbList`. Mobile: car
 #### Contenido
 - Reseñas y casos de éxito reales
 - Más artículos de blog (target: 2/mes) — clusters pendientes: Google Ads, GEO/AEO, tracking, comparativas
-- Crear servicio `ad-creatives` en `services.ts` (referenciado en `/services` pero sin página de detalle)
+- Crear servicio `ad-creatives` en `services.ts` (referenciado en `/servicios` pero sin página de detalle)
 
 #### Configuración Vercel (env vars pendientes)
 - `NEXT_PUBLIC_WHATSAPP_NUMBER` — número WA sin + ni espacios
@@ -212,8 +212,8 @@ Cada página emite JSON-LD `Service` + `FAQPage` + `BreadcrumbList`. Mobile: car
 - i18n standards: todos los discriminadores `"único"/"mensual"` → `"one-time"/"monthly"` en 6 archivos
 - Audit de seguridad: CSP headers, Next.js 16.4.5, JSON-LD sanitizado, admin role check
 - SEO técnico: OG image dinámica 1200×630, apple-icon, manifest PWA, sitemap completo, robots.txt, JSON-LD en todas las páginas clave
-- **Páginas de servicio en español** — `/services/[slug]` usa `service.es` en lugar de `service.en`; locale `es_419`; CTAs WhatsApp contextuales; sección "Servicios relacionados" computada con `getServicesByCategory()`
-- **3 páginas CRM WhatsApp** — `/services/callbell`, `/services/kommo`, `/services/manychat`; rutas estáticas que sobreescriben el `[slug]` dinámico; componentes en `src/components/brand/crm/`; diseño único por página (ángulo, color, secciones, variante de planes); 33/33 tests Playwright pasan
+- **Páginas de servicio en español** — `/servicios/[slug]` usa `service.es` en lugar de `service.en`; locale `es_419`; CTAs WhatsApp contextuales; sección "Servicios relacionados" computada con `getServicesByCategory()`
+- **3 páginas CRM WhatsApp** — `/servicios/callbell`, `/servicios/kommo`, `/servicios/manychat`; rutas estáticas que sobreescriben el `[slug]` dinámico; componentes en `src/components/brand/crm/`; diseño único por página (ángulo, color, secciones, variante de planes); 33/33 tests Playwright pasan
 - **Navbar "CRM WhatsApp" dropdown** — `WhatsappCrmMenu` con Callbell, Kommo, Manychat; navbar ampliado a `maxWidth: 1480px`; burger a `≤1024px`; iconos SVG ilustrativos (no emojis)
 - **Manychat** agregado como nuevo servicio en `src/data/services.ts` (categoría `automation`); plan Enterprise/Personalizado incluido en `en` y `es`
 - **Test suite CRM** — `src/e2e/crm-pages.spec.ts`: sin scroll horizontal a 5 viewports, precios visibles, FAQ abre
@@ -222,10 +222,19 @@ Cada página emite JSON-LD `Service` + `FAQPage` + `BreadcrumbList`. Mobile: car
   - `src/data/blog.ts` — campo `relatedService: { slug, name, desc }` añadido a `BlogPost`; todos los 8 posts publicados (`published: true`) con servicio relacionado mapeado
   - `src/app/(marketing)/blog/[slug]/page.tsx` — fix crítico: "Sigue leyendo" cards apuntaban a `/blog` en vez de `/blog/${p.slug}`; sidebar CTA dinámico por categoría; bloque "Servicio relacionado" al final del artículo; BlogPosting JSON-LD con `about` al servicio
   - `src/app/(marketing)/page.tsx` — H1 cambiado a "Más clientes con SEO, Ads y agentes de IA." (keywords explícitas); subtítulo incluye "Agencia de marketing digital desde Valencia, Venezuela"; SERVICES array con `href` y `primary`; 3 cards primarios (SEO/Ads/IA) con altura 440px y badge "ESPECIALIDAD"
-  - `src/app/(marketing)/services/page.tsx` — sección "Nuestras especialidades" (navy) con 3 tarjetas de pilares antes del bloque principal
+  - `src/app/(marketing)/servicios/page.tsx` — sección "Nuestras especialidades" (navy) con 3 tarjetas de pilares antes del bloque principal
   - `src/components/marketing/navbar.tsx` — "CRM WhatsApp" → "IA + WhatsApp"; dropdown prioriza Agentes IA + WhatsApp Business, luego herramientas CRM
   - `src/app/sitemap.ts` — servicios pilares (`seo`, `local-seo`, `technical-seo`, `meta-ads`, `google-ads`, `tiktok-ads`, `ai-agents`, `whatsapp-business`) en priority 0.9; secundarios en 0.6
-- **Rediseño páginas de servicio `/services/[slug]` (2026-11-26):** Template reescrito completo al brand v4 (`ck-*`). Antes: fondo negro `#010E25`, clases Tailwind dark, `container-wide`. Ahora: fondo crema, `ck-wrap`/`ck-section`/`ck-btn`/`ck-plan`/`ck-tag`/`ck-check`. Tags de color por categoría: `[SEO]` sky `#D6EBFF`, `[IA]` lavanda `#E4DEFF`, `[ADS]` durazno `#FFDCC7`. Sección proceso en navy para contraste. Las 3 páginas CRM estáticas (callbell/kommo/manychat) **no se modificaron**. Mapa de accent en `ACCENT` record al tope del archivo.
+- **SEO Fase 1.5 — Indexación y URLs en español (2026-11-30):** Diagnóstico GSC: 220 impresiones/3 meses, 0 clics; las 22 páginas de servicio en "Descubierta: sin indexar"; 69% de impresiones en `/blog/api-de-conversiones-meta`. Cambios:
+  - Rutas `/services/**` → `/servicios/**` (carpeta `src/app/(marketing)/servicios/`). Redirecciones 308 permanentes en `next.config.ts` (`/services` y `/services/:path*`). Navbar, footer, artículos, sitemap, robots, canonicals, JSON-LD y tests actualizados
+  - Títulos sin marca duplicada (el template raíz `%s | ClicKonversion` ya la agrega — no repetir el sufijo en `title`)
+  - Bloque CTA final de servicios (`homepage-cta.tsx`) traducido al español
+  - Noindex en `/portal/**` (nuevo `src/app/(portal)/portal/layout.tsx`), `/app/**` (metadata en `(app)/layout.tsx`) y header `X-Robots-Tag` para `/portal`, `/app`, `/admin`, `/login`. Quitados de `disallow` en robots para que Google lea el noindex
+  - `/terms` y `/privacy` → `noindex, follow` y fuera del sitemap. Eliminado el `canonical` raíz de `layout.tsx` (hacía que páginas sin canonical propio apuntaran a la home)
+  - Blog: `relatedService.href` opcional; los posts con `analytics-tracking` y `web-development` (sin página propia → 404) ahora enlazan a `/servicios#tracking` y `/servicios#dev`. Post CAPI enlaza a `/servicios/meta-ads` y `/servicios/google-ads`
+  - Home: tarjeta WhatsApp enlaza a `/servicios/whatsapp-business`
+  - Pendiente: crear página dedicada de medición/tracking (CAPI, píxel, conversiones Google/TikTok) — es el tema con más impresiones
+- **Rediseño páginas de servicio `/servicios/[slug]` (2026-11-26):** Template reescrito completo al brand v4 (`ck-*`). Antes: fondo negro `#010E25`, clases Tailwind dark, `container-wide`. Ahora: fondo crema, `ck-wrap`/`ck-section`/`ck-btn`/`ck-plan`/`ck-tag`/`ck-check`. Tags de color por categoría: `[SEO]` sky `#D6EBFF`, `[IA]` lavanda `#E4DEFF`, `[ADS]` durazno `#FFDCC7`. Sección proceso en navy para contraste. Las 3 páginas CRM estáticas (callbell/kommo/manychat) **no se modificaron**. Mapa de accent en `ACCENT` record al tope del archivo.
 
 ---
 
@@ -306,7 +315,7 @@ Cada página emite JSON-LD `Service` + `FAQPage` + `BreadcrumbList`. Mobile: car
 
 | Ruta | Estado |
 |------|--------|
-| `/services` | ✅ Rediseñada con ServicesTabs + CartBar |
+| `/servicios` | ✅ Rediseñada con ServicesTabs + CartBar |
 | `/pricing` | ✅ Rediseñada con PricingGrid filtrable + CartBar |
 | `/projects` | ✅ Nueva (antes no existía) |
 | `/apps` | ✅ Rediseñada con catálogo apps + WaitlistForm |
@@ -566,7 +575,7 @@ src/
   app/
     (marketing)/              # Public marketing pages group
       page.tsx                # Homepage /
-      services/page.tsx       # /services — ServicesTabs + CartBar
+      servicios/page.tsx      # /servicios — ServicesTabs + CartBar
       pricing/page.tsx        # /pricing — PricingGrid filtrable + CartBar
       projects/page.tsx       # /projects — grid filtrable de proyectos
       projects/[slug]/page.tsx # /projects/[slug] — caso de estudio individual
@@ -707,11 +716,11 @@ SyncLeadPreview → CTA Lime
 | Route | Indexed | Notes |
 |---|---|---|
 | `/` | ✅ | Homepage |
-| `/services` | ✅ | Catálogo de servicios con carrito |
-| `/services/[slug]` | ✅ | 19 páginas de servicio — español, WA CTA, relacionados |
-| `/services/callbell` | ✅ | Callbell CRM — brand v4, estática |
-| `/services/kommo` | ✅ | Kommo CRM — brand v4, estática |
-| `/services/manychat` | ✅ | Manychat — brand v4, estática |
+| `/servicios` | ✅ | Catálogo de servicios con carrito |
+| `/servicios/[slug]` | ✅ | 19 páginas de servicio — español, WA CTA, relacionados |
+| `/servicios/callbell` | ✅ | Callbell CRM — brand v4, estática |
+| `/servicios/kommo` | ✅ | Kommo CRM — brand v4, estática |
+| `/servicios/manychat` | ✅ | Manychat — brand v4, estática |
 | `/pricing` | ✅ | Grid de precios filtrable |
 | `/projects` | ✅ | Portfolio |
 | `/apps` | ✅ | Catálogo apps |
@@ -724,14 +733,14 @@ SyncLeadPreview → CTA Lime
 | `/resources` | ✅ | Recursos descargables |
 | `/checkout` | ❌ noindex | Checkout |
 | `/audit` | ✅ | 2-column layout with value props |
-| `/privacy` | ✅ | |
-| `/terms` | ✅ | |
+| `/privacy` | ❌ noindex, follow | Fuera del sitemap |
+| `/terms` | ❌ noindex, follow | Fuera del sitemap |
 | `/cleaning` | ❌ noindex | Outbound landing |
 | `/thank-you` | ❌ noindex | Conversion confirmation |
 | `/login` | ❌ noindex | Auth page |
-| `/app/**` | ❌ disallow | Protected CRM |
-| `/portal/**` | ❌ disallow | Portal clientes |
-| `/admin/**` | ❌ disallow | Panel admin |
+| `/app/**` | ❌ noindex | Protected CRM (metadata + X-Robots-Tag, rastreable a propósito) |
+| `/portal/**` | ❌ noindex | Portal clientes (metadata + X-Robots-Tag, rastreable a propósito) |
+| `/admin/**` | ❌ noindex | Panel admin (metadata + X-Robots-Tag) |
 | `/api/**` | ❌ disallow | API routes |
 
 ---

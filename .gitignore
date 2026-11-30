@@ -41,3 +41,8 @@ yarn-error.log*
 next-env.d.ts
 
 .vercel
+
+# local artifacts
+/test-results/
+/playwright-report/
+*.zip

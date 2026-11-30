@@ -27,7 +27,7 @@ export function ServiceDetailLayout({ slug, icon, accent, content, category }: S
             <ol className="ck-crumbs">
               <li><Link href="/">Inicio</Link></li>
               <li aria-hidden="true">/</li>
-              <li><Link href="/services">Servicios</Link></li>
+              <li><Link href="/servicios">Servicios</Link></li>
               <li aria-hidden="true">/</li>
               <li aria-current="page" style={{ color: "#010E25", fontWeight: 700 }}>{content.name}</li>
             </ol>
@@ -231,7 +231,7 @@ export function ServiceDetailLayout({ slug, icon, accent, content, category }: S
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(260px,100%), 1fr))", gap: 20 }}>
               {related.map((rel) => (
-                <Link key={rel.slug} href={`/services/${rel.slug}`} style={{ textDecoration: "none" }}>
+                <Link key={rel.slug} href={`/servicios/${rel.slug}`} style={{ textDecoration: "none" }}>
                   <div style={{ padding: 28, background: "#fff", borderRadius: 24, border: "1.5px solid #ECEDF2", display: "flex", flexDirection: "column", gap: 12, height: "100%", transition: "border-color .2s" }}>
                     <span style={{ fontSize: 28 }}>{rel.icon}</span>
                     <strong style={{ fontSize: 17, color: "#010E25" }}>{rel.es.name}</strong>

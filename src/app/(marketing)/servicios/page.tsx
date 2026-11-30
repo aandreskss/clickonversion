@@ -9,11 +9,11 @@ export const metadata: Metadata = {
   title: "Servicios de marketing digital: SEO, Ads, creación de anuncios, agentes IA, WhatsApp, webs y medición",
   description:
     "SEO local y técnico, Meta, Google y TikTok Ads, creación de anuncios, agentes de IA para WhatsApp, CRM, desarrollo web y configuración de píxel y API de conversiones. Precios publicados y un equipo que te explica cada decisión.",
-  alternates: { canonical: "https://www.clickonversion.com/services" },
+  alternates: { canonical: "https://www.clickonversion.com/servicios" },
   openGraph: {
     title: "Servicios de marketing digital | ClicKonversion",
     description: "SEO, Ads, IA, WhatsApp, webs y medición. Todo publicado, sin letra pequeña.",
-    url: "https://www.clickonversion.com/services",
+    url: "https://www.clickonversion.com/servicios",
     siteName: "ClicKonversion",
     locale: "es_419",
     type: "website",
@@ -217,9 +217,9 @@ export default function ServicesPage() {
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))", gap: 16 }}>
             {[
-              { tag: "[SEO]", bg: "#D6EBFF", href: "/services/seo", title: "SEO local, técnico y visibilidad en IA", sub: "Que te encuentren en Google, Maps y ChatGPT" },
-              { tag: "[ADS]", bg: "#FFDCC7", href: "/services/meta-ads", title: "Meta Ads, Google Ads y TikTok Ads", sub: "Campañas que llenan tu WhatsApp de mensajes" },
-              { tag: "[IA]",  bg: "#E4DEFF", href: "/services/ai-agents", title: "Agentes de IA para WhatsApp", sub: "Responde 24/7, califica leads y cierra ventas" },
+              { tag: "[SEO]", bg: "#D6EBFF", href: "/servicios/seo", title: "SEO local, técnico y visibilidad en IA", sub: "Que te encuentren en Google, Maps y ChatGPT" },
+              { tag: "[ADS]", bg: "#FFDCC7", href: "/servicios/meta-ads", title: "Meta Ads, Google Ads y TikTok Ads", sub: "Campañas que llenan tu WhatsApp de mensajes" },
+              { tag: "[IA]",  bg: "#E4DEFF", href: "/servicios/ai-agents", title: "Agentes de IA para WhatsApp", sub: "Responde 24/7, califica leads y cierra ventas" },
             ].map((p) => (
               <Link key={p.tag} href={p.href} style={{ background: p.bg, borderRadius: 24, padding: "24px 22px", display: "flex", flexDirection: "column", gap: 12, textDecoration: "none", color: "#010E25", transition: "opacity .2s" }}>
                 <span className="ck-tag" style={{ alignSelf: "flex-start", background: "rgba(255,255,255,.7)" }}>{p.tag}</span>
@@ -265,7 +265,7 @@ export default function ServicesPage() {
                     <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
                       <span className="ck-mono" style={{ fontSize: 12, color: b.dark ? "rgba(255,255,255,.7)" : "#3A4158", marginRight: 4 }}>VER EN DETALLE:</span>
                       {b.details.map((d) => (
-                        <Link key={d.slug} href={`/services/${d.slug}`} style={{ fontSize: 15, fontWeight: 600, color: b.dark ? "#FFDCC7" : "#010E25", textUnderlineOffset: 4 }}>{d.label} →</Link>
+                        <Link key={d.slug} href={`/servicios/${d.slug}`} style={{ fontSize: 15, fontWeight: 600, color: b.dark ? "#FFDCC7" : "#010E25", textUnderlineOffset: 4 }}>{d.label} →</Link>
                       ))}
                     </div>
                   )}

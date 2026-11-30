@@ -137,7 +137,7 @@ export function WhatsappBusinessCrm() {
           <h3 style={{ margin: 0, fontSize: 28, color: "#fff" }}>Te ayudamos a elegir la plataforma y a configurar todo el flujo de ventas.</h3>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-          <Link className="ck-btn ck-btn-primary on-dark" href="/services/whatsapp-business">Ver servicio ↗</Link>
+          <Link className="ck-btn ck-btn-primary on-dark" href="/servicios/whatsapp-business">Ver servicio ↗</Link>
           <a className="ck-btn ck-btn-wa" href={waLink("Hola, quiero integrar WhatsApp Business con un CRM para mi equipo")} target="_blank" rel="noopener noreferrer"><span className="ck-dot" />Preguntar</a>
         </div>
       </div>

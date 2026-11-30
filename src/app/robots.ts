@@ -9,8 +9,8 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: [
           "/",
-          "/services",
-          "/services/",
+          "/servicios",
+          "/servicios/",
           "/pricing",
           "/projects",
           "/projects/",
@@ -22,15 +22,12 @@ export default function robots(): MetadataRoute.Robots {
           "/blog/",
           "/audit",
           "/resources",
-          "/privacy",
-          "/terms",
         ],
+        // /app, /admin, /portal and /login are NOT disallowed on purpose: they send
+        // noindex (metadata + X-Robots-Tag). A robots.txt block would stop Google from
+        // seeing that noindex and keep already-discovered URLs in the index.
         disallow: [
-          "/app/",
-          "/admin/",
-          "/portal/",
           "/api/",
-          "/login",
           "/thank-you",
           "/cleaning",
           "/onboarding/",

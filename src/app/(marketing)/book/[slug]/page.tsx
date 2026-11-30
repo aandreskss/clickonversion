@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const meeting = getMeetingType(slug)
   if (!meeting) return { title: "Not Found" }
   return {
-    title:       `${meeting.nameEn} — ClicKonversion`,
+    title:       `${meeting.nameEn}`,
     description: meeting.descriptionEn,
     robots:      { index: false },
   }
@@ -76,7 +76,7 @@ export default async function BookSlugPage({ params, searchParams }: Props) {
                   : "Purchase the session from our shop and you'll receive an exclusive booking link."}
               </p>
               <a
-                href="/services"
+                href="/servicios"
                 className="inline-block mt-2 py-2.5 px-6 bg-[--color-brand] text-white text-sm font-semibold rounded-xl hover:opacity-90 transition-opacity"
               >
                 {lang === "es" ? "Ver servicios →" : "Browse services →"}

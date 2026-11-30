@@ -41,7 +41,7 @@ export default async function RequestsPage() {
           <p className="text-sm text-[#3D4A5C] mt-2">
             Once you purchase a service, it will appear here.
           </p>
-          <Link href="/services" className="mt-4 inline-block text-sm text-[#FF5A1F] hover:underline">
+          <Link href="/servicios" className="mt-4 inline-block text-sm text-[#FF5A1F] hover:underline">
             Browse services →
           </Link>
         </div>

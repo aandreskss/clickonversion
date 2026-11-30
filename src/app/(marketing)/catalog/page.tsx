@@ -9,7 +9,7 @@ import { eq, asc } from "drizzle-orm"
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: "Servicios — Catálogo de precios | ClicKonversion",
+  title: "Servicios — Catálogo de precios",
   description:
     "Explora todos nuestros servicios de growth marketing: SEO, Meta Ads, automatización con IA y soporte. Precios claros, sin sorpresas.",
   alternates: {

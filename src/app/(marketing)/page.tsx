@@ -26,12 +26,12 @@ export const metadata: Metadata = {
 }
 
 const SERVICES = [
-  { tag: "[SEO]",      n: "01", bg: "#D6EBFF",  q: "«Nadie me encuentra en Google.»",           t: "SEO y búsqueda en IA",             d: "SEO local, SEO técnico, Google Business y visibilidad en ChatGPT. Con reportes que entiendes.", href: "/services/seo",        primary: true },
-  { tag: "[ADS]",      n: "02", bg: "#FFDCC7",  q: "«Pago anuncios y no sé qué funciona.»",     t: "Meta, Google y TikTok Ads",        d: "Campañas y creativos que llevan a la gente a escribirte. Reporte semanal en lenguaje humano.", href: "/services/meta-ads",   primary: true },
-  { tag: "[IA]",       n: "03", bg: "#E4DEFF",  q: "«Me escriben de noche y nadie responde.»",  t: "Agentes IA y automatización",      d: "El agente de IA responde, califica y te pasa al cliente listo. Tú cierras la venta.",         href: "/services/ai-agents", primary: true },
-  { tag: "[CHAT]",     n: "04", bg: "#D3F2E3",  q: "«Se me pierden los mensajes.»",             t: "WhatsApp y atención",              d: "WhatsApp Business, CRM y seguimiento para que ningún cliente se quede esperando.",             href: "/services#chat" },
-  { tag: "[DEV]",      n: "05", bg: "#010E25",  q: "«Mi web es lenta y no vende.»",             t: "Desarrollo web y apps",            d: "Páginas web, aplicaciones web, apps y landings optimizadas para convertir visitas en clientes.", href: "/services#dev",   dark: true },
-  { tag: "[TRACKING]", n: "06", bg: "#FFF8F0",  q: "«No sé de dónde vienen mis ventas.»",       t: "Configuración técnica y medición", d: "API de conversiones de Meta, píxel y conversiones en Google, Meta y TikTok Ads.",              href: "/services#tracking", line: true },
+  { tag: "[SEO]",      n: "01", bg: "#D6EBFF",  q: "«Nadie me encuentra en Google.»",           t: "SEO y búsqueda en IA",             d: "SEO local, SEO técnico, Google Business y visibilidad en ChatGPT. Con reportes que entiendes.", href: "/servicios/seo",        primary: true },
+  { tag: "[ADS]",      n: "02", bg: "#FFDCC7",  q: "«Pago anuncios y no sé qué funciona.»",     t: "Meta, Google y TikTok Ads",        d: "Campañas y creativos que llevan a la gente a escribirte. Reporte semanal en lenguaje humano.", href: "/servicios/meta-ads",   primary: true },
+  { tag: "[IA]",       n: "03", bg: "#E4DEFF",  q: "«Me escriben de noche y nadie responde.»",  t: "Agentes IA y automatización",      d: "El agente de IA responde, califica y te pasa al cliente listo. Tú cierras la venta.",         href: "/servicios/ai-agents", primary: true },
+  { tag: "[CHAT]",     n: "04", bg: "#D3F2E3",  q: "«Se me pierden los mensajes.»",             t: "WhatsApp y atención",              d: "WhatsApp Business, CRM y seguimiento para que ningún cliente se quede esperando.",             href: "/servicios/whatsapp-business" },
+  { tag: "[DEV]",      n: "05", bg: "#010E25",  q: "«Mi web es lenta y no vende.»",             t: "Desarrollo web y apps",            d: "Páginas web, aplicaciones web, apps y landings optimizadas para convertir visitas en clientes.", href: "/servicios#dev",   dark: true },
+  { tag: "[TRACKING]", n: "06", bg: "#FFF8F0",  q: "«No sé de dónde vienen mis ventas.»",       t: "Configuración técnica y medición", d: "API de conversiones de Meta, píxel y conversiones en Google, Meta y TikTok Ads.",              href: "/servicios#tracking", line: true },
 ]
 
 const STEPS = [
@@ -143,7 +143,7 @@ export default function HomePage() {
               <h2 style={{ fontSize: "clamp(38px, 5vw, 68px)" }}>Que te encuentren, te escriban y te <span style={{ color: "#FE5C02" }}>compren</span>.</h2>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-              <Link className="ck-btn ck-btn-dark" href="/services">Ver todos los servicios →</Link>
+              <Link className="ck-btn ck-btn-dark" href="/servicios">Ver todos los servicios →</Link>
               <Link className="ck-btn ck-btn-primary" href="/pricing">Precios y paquetes ↗</Link>
             </div>
           </div>

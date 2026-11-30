@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!service) return {}
 
   return {
-    title: `${service.nameEn} | ClicKonversion`,
+    title: `${service.nameEn}`,
     description: service.descriptionEn || `Learn about ${service.nameEn} at ClicKonversion.`,
     alternates: {
       canonical: `https://www.clickonversion.com/catalog/${slug}`,

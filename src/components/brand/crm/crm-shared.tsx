@@ -14,7 +14,7 @@ export function CrmCrumbs({ name }: { name: string }) {
       <ol className="ck-crumbs">
         <li><Link href="/">Inicio</Link></li>
         <li aria-hidden="true">/</li>
-        <li><Link href="/services">Servicios</Link></li>
+        <li><Link href="/servicios">Servicios</Link></li>
         <li aria-hidden="true">/</li>
         <li aria-current="page" style={{ color: "#010E25", fontWeight: 700 }}>{name}</li>
       </ol>
@@ -23,7 +23,7 @@ export function CrmCrumbs({ name }: { name: string }) {
 }
 
 export function CrmJsonLd({ slug, name, description, faq }: { slug: string; name: string; description: string; faq: { q: string; a: string }[] }) {
-  const url = `${siteUrl}/services/${slug}`
+  const url = `${siteUrl}/servicios/${slug}`
   const data = {
     "@context": "https://schema.org",
     "@graph": [
@@ -46,7 +46,7 @@ export function CrmJsonLd({ slug, name, description, faq }: { slug: string; name
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Inicio", item: siteUrl },
-          { "@type": "ListItem", position: 2, name: "Servicios", item: `${siteUrl}/services` },
+          { "@type": "ListItem", position: 2, name: "Servicios", item: `${siteUrl}/servicios` },
           { "@type": "ListItem", position: 3, name, item: url },
         ],
       },
@@ -114,7 +114,7 @@ export function CrmCrossLinks({ current }: { current: "callbell" | "kommo" | "ma
   return (
     <div className="crm-cross">
       {all.map((x) => (
-        <Link key={x.slug} href={`/services/${x.slug}`} className="crm-cross-card" style={{ background: x.bg }}>
+        <Link key={x.slug} href={`/servicios/${x.slug}`} className="crm-cross-card" style={{ background: x.bg }}>
           <span className="ck-mono">¿Y {x.name}?</span>
           <strong>Mira {x.name} {x.line}.</strong>
           <span className="crm-cross-go" aria-hidden="true">→</span>

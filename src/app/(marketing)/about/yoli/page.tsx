@@ -10,7 +10,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.clickonversion.
 const url = `${siteUrl}/about/yoli`
 
 export const metadata: Metadata = {
-  title: "Yolimar Padrón — Mercadóloga, estratega digital e IA aplicada al marketing | ClicKonversion",
+  title: "Yolimar Padrón — Mercadóloga, estratega digital e IA aplicada al marketing",
   description: "Yolimar Padrón (Yoli): estrategia de contenido para TikTok e Instagram, relaciones públicas y eventos, gestión de marcas e IA para marketing. Docente universitaria desde 2007. Cofundadora de ClicKonversion.",
   alternates: { canonical: url },
   openGraph: {

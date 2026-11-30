@@ -46,3 +46,6 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 *.zip
+*.pdf
+IMPLEMENTAR-*.md
+Tres decisiones creativas*/

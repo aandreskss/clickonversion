@@ -48,15 +48,24 @@ const nextConfig: NextConfig = {
     ];
   },
 
-  // Service pages moved from /services to /servicios (Spanish URLs for LATAM SEO).
-  // Permanent redirects keep any discovered or linked old URLs working.
   async redirects() {
     return [
+      // Legacy English paths
       { source: "/services",          destination: "/servicios",          permanent: true },
       { source: "/services/:path*",   destination: "/servicios/:path*",   permanent: true },
-      // Thin/legacy pages consolidated into their real equivalents.
       { source: "/resources",         destination: "/blog",               permanent: true },
       { source: "/catalog",           destination: "/pricing",            permanent: true },
+      // Old /servicios/* → new pillar pages (Fase 2 repositioning)
+      { source: "/servicios/ai-agents",                        destination: "/automatizacion-con-ia",                 permanent: true },
+      { source: "/servicios/whatsapp-business",                destination: "/automatizacion-con-ia/atencion-whatsapp", permanent: true },
+      { source: "/servicios/seo",                              destination: "/seo",                                   permanent: true },
+      { source: "/servicios/local-seo",                        destination: "/seo/local",                             permanent: true },
+      { source: "/servicios/meta-ads",                         destination: "/publicidad/meta-ads",                   permanent: true },
+      { source: "/servicios/google-ads",                       destination: "/publicidad/google-ads",                 permanent: true },
+      { source: "/servicios/configuracion-api-de-conversiones", destination: "/publicidad/api-de-conversiones",        permanent: true },
+      // /projects → /casos
+      { source: "/projects",          destination: "/casos",              permanent: true },
+      { source: "/projects/:path*",   destination: "/casos",              permanent: true },
     ];
   },
 

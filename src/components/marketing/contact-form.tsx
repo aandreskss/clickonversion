@@ -4,11 +4,9 @@ import { useState } from "react"
 import { sendContactAction } from "./contact-actions"
 
 const NEEDS_OPTIONS = [
+  "Automatizar mi empresa",
   "SEO",
-  "Publicidad",
-  "IA y automatización",
-  "Soporte Meta",
-  "SyncLead",
+  "Anuncios",
   "Aún no lo sé",
 ]
 

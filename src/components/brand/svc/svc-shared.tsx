@@ -10,13 +10,18 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.clickonversion.
 
 export type Faq = { q: string; a: string }
 
-export function SvcCrumbs({ name, dark = false }: { name: string; dark?: boolean }) {
+export function SvcCrumbs({ name, dark = false, parent }: { name: string; dark?: boolean; parent?: { href: string; label: string } | false }) {
+  const p = parent === undefined ? { href: "/servicios", label: "Servicios" } : parent
   return (
     <nav aria-label="Migas de pan" className={dark ? "sv-crumbs-dark" : undefined}>
       <ol className="ck-crumbs">
         <li><Link href="/">Inicio</Link></li>
-        <li aria-hidden="true">/</li>
-        <li><Link href="/servicios">Servicios</Link></li>
+        {p !== false && (
+          <>
+            <li aria-hidden="true">/</li>
+            <li><Link href={p.href}>{p.label}</Link></li>
+          </>
+        )}
         <li aria-hidden="true">/</li>
         <li aria-current="page" className="sv-crumb-here">{name}</li>
       </ol>
@@ -24,8 +29,10 @@ export function SvcCrumbs({ name, dark = false }: { name: string; dark?: boolean
   )
 }
 
-export function SvcJsonLd({ slug, name, description, serviceType, faq }: { slug: string; name: string; description: string; serviceType: string; faq: Faq[] }) {
-  const url = `${siteUrl}/servicios/${slug}`
+export function SvcJsonLd({ slug, name, description, serviceType, faq, canonical, parent }: { slug: string; name: string; description: string; serviceType: string; faq: Faq[]; canonical?: string; parent?: { name: string; href: string } }) {
+  const url = canonical ? (canonical.startsWith("http") ? canonical : `${siteUrl}${canonical}`) : `${siteUrl}/servicios/${slug}`
+  const parentName = parent?.name ?? "Servicios"
+  const parentHref = parent?.href ? (parent.href.startsWith("http") ? parent.href : `${siteUrl}${parent.href}`) : `${siteUrl}/servicios`
   const data = {
     "@context": "https://schema.org",
     "@graph": [
@@ -48,7 +55,7 @@ export function SvcJsonLd({ slug, name, description, serviceType, faq }: { slug:
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Inicio", item: siteUrl },
-          { "@type": "ListItem", position: 2, name: "Servicios", item: `${siteUrl}/servicios` },
+          { "@type": "ListItem", position: 2, name: parentName, item: parentHref },
           { "@type": "ListItem", position: 3, name, item: url },
         ],
       },

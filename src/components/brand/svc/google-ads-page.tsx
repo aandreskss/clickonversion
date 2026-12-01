@@ -31,19 +31,22 @@ const LOOP = [
   { t: "Página de destino", d: "Detectamos dónde se cae la conversión." },
 ]
 
-export function GoogleAdsPage() {
+interface SvcPageOverrides { canonical?: string; active?: string; parent?: { href: string; label: string } }
+
+export function GoogleAdsPage({ canonical, active = "services", parent }: SvcPageOverrides = {}) {
+  const jsonLdParent = parent ? { name: parent.label, href: parent.href } : undefined
   return (
     <MarketingLayout
-      active="services"
+      active={active}
       whatsapp={{ message: "¿Tus clientes te buscan en Google y no apareces? Te digo cómo arrancaría tu campaña.", replies: ["Quiero campañas en Google", "Ya tengo Google Ads", "Ver precios"] }}
     >
-      <SvcJsonLd slug="google-ads" name="Gestión de campañas en Google Ads" description="Campañas de Búsqueda, Performance Max, Shopping y YouTube orientadas a conversiones: palabras clave con intención de compra, palabras negativas, seguimiento de conversiones con GA4 y optimización semanal." serviceType="Publicidad en Google (Google Ads)" faq={GOOGLE_FAQ} />
+      <SvcJsonLd slug="google-ads" name="Gestión de campañas en Google Ads" description="Campañas de Búsqueda, Performance Max, Shopping y YouTube orientadas a conversiones: palabras clave con intención de compra, palabras negativas, seguimiento de conversiones con GA4 y optimización semanal." serviceType="Publicidad en Google (Google Ads)" faq={GOOGLE_FAQ} canonical={canonical} parent={jsonLdParent} />
 
       {/* Hero */}
       <section className="ga-hero">
         <div className="ga-dots" aria-hidden="true" />
         <div className="ck-wrap">
-          <SvcCrumbs name="Google Ads" dark />
+          <SvcCrumbs name="Google Ads" dark parent={parent} />
           <div className="ga-hero-grid">
             <div>
               <span className="ck-tag ga-tag">[GOOGLE ADS] · BÚSQUEDA · PERFORMANCE MAX</span>

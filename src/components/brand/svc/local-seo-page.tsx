@@ -37,18 +37,21 @@ const GBP = [
   "Respuestas a todas las reseñas",
 ]
 
-export function LocalSeoPage() {
+interface SvcPageOverrides { canonical?: string; active?: string; parent?: { href: string; label: string } }
+
+export function LocalSeoPage({ canonical, active = "services", parent }: SvcPageOverrides = {}) {
+  const jsonLdParent = parent ? { name: parent.label, href: parent.href } : undefined
   return (
     <MarketingLayout
-      active="services"
+      active={active}
       whatsapp={{ message: "¿Te buscan en Google Maps y aparece la competencia? Te digo cómo está tu perfil de empresa.", replies: ["Revisen mi perfil de Google", "Tengo varias sucursales", "Ver precios"] }}
     >
-      <SvcJsonLd slug="local-seo" name="SEO local y Google Maps" description="Posicionamiento local en Google Maps: optimización del Perfil de Empresa de Google, consistencia de datos en directorios, sistema de reseñas y contenido local para negocios con local o área de servicio." serviceType="SEO local y optimización de Google Business Profile" faq={LOCAL_FAQ} />
+      <SvcJsonLd slug="local-seo" name="SEO local y Google Maps" description="Posicionamiento local en Google Maps: optimización del Perfil de Empresa de Google, consistencia de datos en directorios, sistema de reseñas y contenido local para negocios con local o área de servicio." serviceType="SEO local y optimización de Google Business Profile" faq={LOCAL_FAQ} canonical={canonical} parent={jsonLdParent} />
 
       {/* Hero */}
       <section className="ls-hero">
         <div className="ck-wrap">
-          <SvcCrumbs name="SEO local" />
+          <SvcCrumbs name="SEO local" parent={parent} />
           <div className="ls-hero-grid">
             <div>
               <span className="ck-tag">[SEO LOCAL] · GOOGLE MAPS · PERFIL DE EMPRESA</span>

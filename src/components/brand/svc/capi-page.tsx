@@ -29,18 +29,21 @@ const PLATFORMS = [
   { k: "TIKTOK", items: ["Píxel de TikTok", "Events API", "Eventos de compra y lead", "Verificación de eventos"] },
 ]
 
-export function CapiPage() {
+interface SvcPageOverrides { canonical?: string; active?: string; parent?: { href: string; label: string } }
+
+export function CapiPage({ canonical, active = "services", parent }: SvcPageOverrides = {}) {
+  const jsonLdParent = parent ? { name: parent.label, href: parent.href } : undefined
   return (
     <MarketingLayout
-      active="services"
+      active={active}
       whatsapp={{ message: "¿Tus campañas dicen una cosa y tus ventas otra? Te digo qué revisaría en tu píxel.", replies: ["Revisen mi píxel", "Vendo por WhatsApp", "Ver precios"] }}
     >
-      <SvcJsonLd slug="configuracion-api-de-conversiones" name="Configuración de la API de conversiones y medición" description="Configuración del píxel de Meta y la API de conversiones con deduplicación, conversiones de Google Ads y GA4, y píxel de TikTok con Events API, verificados antes de la entrega." serviceType="Configuración de medición publicitaria y API de conversiones" faq={CAPI_FAQ} />
+      <SvcJsonLd slug="configuracion-api-de-conversiones" name="Configuración de la API de conversiones y medición" description="Configuración del píxel de Meta y la API de conversiones con deduplicación, conversiones de Google Ads y GA4, y píxel de TikTok con Events API, verificados antes de la entrega." serviceType="Configuración de medición publicitaria y API de conversiones" faq={CAPI_FAQ} canonical={canonical} parent={jsonLdParent} />
 
       {/* Hero */}
       <section className="capi-hero">
         <div className="ck-wrap">
-          <SvcCrumbs name="API de conversiones" dark />
+          <SvcCrumbs name="API de conversiones" dark parent={parent} />
           <div className="capi-hero-grid">
             <div>
               <span className="ck-tag capi-tag">[TRACKING] · PÍXEL · API DE CONVERSIONES</span>

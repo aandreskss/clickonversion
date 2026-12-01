@@ -26,18 +26,21 @@ const CREATIVES = [
   { t: "Foto con precio", m: "Pausado tras la prueba", off: true },
 ]
 
-export function MetaAdsPage() {
+interface SvcPageOverrides { canonical?: string; active?: string; parent?: { href: string; label: string } }
+
+export function MetaAdsPage({ canonical, active = "services", parent }: SvcPageOverrides = {}) {
+  const jsonLdParent = parent ? { name: parent.label, href: parent.href } : undefined
   return (
     <MarketingLayout
-      active="services"
+      active={active}
       whatsapp={{ message: "¿Pagas anuncios en Instagram y no llegan clientes? Te digo qué revisaría en tus campañas.", replies: ["Quiero campañas en Meta", "Quiero vender por WhatsApp", "Ver precios"] }}
     >
-      <SvcJsonLd slug="meta-ads" name="Gestión de campañas en Meta Ads" description="Campañas en Facebook e Instagram con objetivo de mensajes, leads y ventas: estructura de embudo, audiencias, pruebas de creativos, píxel y API de conversiones, y reporte mensual." serviceType="Publicidad en Facebook e Instagram (Meta Ads)" faq={META_FAQ} />
+      <SvcJsonLd slug="meta-ads" name="Gestión de campañas en Meta Ads" description="Campañas en Facebook e Instagram con objetivo de mensajes, leads y ventas: estructura de embudo, audiencias, pruebas de creativos, píxel y API de conversiones, y reporte mensual." serviceType="Publicidad en Facebook e Instagram (Meta Ads)" faq={META_FAQ} canonical={canonical} parent={jsonLdParent} />
 
       {/* Hero */}
       <section className="ma-hero">
         <div className="ck-wrap">
-          <SvcCrumbs name="Meta Ads" />
+          <SvcCrumbs name="Meta Ads" parent={parent} />
           <div className="ma-hero-grid">
             <div>
               <span className="ck-tag">[META ADS] · FACEBOOK · INSTAGRAM · WHATSAPP</span>

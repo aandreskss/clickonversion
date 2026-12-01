@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { MarketingLayout } from "@/components/marketing/marketing-layout"
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld"
 import { waLink } from "@/lib/whatsapp"
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.clickonversion.com"
@@ -43,9 +44,29 @@ const SEO_SERVICES = [
   },
 ]
 
+const svc = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.clickonversion.com"
+const serviceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "SEO técnico, local y on-page",
+  serviceType: "SEO",
+  description: "Auditoría técnica, Google Business Profile, contenido y visibilidad en ChatGPT y AI Overviews para empresas de LATAM y España.",
+  provider: { "@type": "Organization", name: "ClicKonversion", url: svc },
+  areaServed: [
+    { "@type": "Country", name: "Venezuela" },
+    { "@type": "Country", name: "Colombia" },
+    { "@type": "Country", name: "Mexico" },
+    { "@type": "Country", name: "Spain" },
+    { "@type": "Country", name: "United States" },
+  ],
+  url: `${svc}/seo`,
+}
+
 export default function Page() {
   return (
     <MarketingLayout active="seo-ads">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c") }} />
+      <BreadcrumbJsonLd crumbs={[{ name: "Inicio", item: "/" }, { name: "SEO" }]} />
       {/* Breadcrumb */}
       <nav aria-label="Ruta" style={{ padding: "16px 24px", fontSize: 13, color: "#666" }}>
         <Link href="/" style={{ color: "#FE5C02", textDecoration: "none" }}>Inicio</Link> / SEO

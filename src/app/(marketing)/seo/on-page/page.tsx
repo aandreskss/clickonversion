@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { MarketingLayout } from "@/components/marketing/marketing-layout"
 import { waLink } from "@/lib/whatsapp"
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld"
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.clickonversion.com"
 const url = `${siteUrl}/seo/on-page`
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <MarketingLayout active="seo-ads">
+      <BreadcrumbJsonLd crumbs={[{ name: "Inicio", item: "/" }, { name: "SEO", item: "/seo" }, { name: "On-page y contenido" }]} />
       <nav aria-label="Ruta" style={{ padding: "16px 24px", fontSize: 13, color: "#666" }}>
         <Link href="/" style={{ color: "#FE5C02", textDecoration: "none" }}>Inicio</Link>{" "}
         / <Link href="/seo" style={{ color: "#FE5C02", textDecoration: "none" }}>SEO</Link>{" "}

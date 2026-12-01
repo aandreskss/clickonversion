@@ -9,11 +9,18 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: [
           "/",
+          // Fase 2 pillar pages
+          "/automatizacion-con-ia",
+          "/automatizacion-con-ia/",
+          "/seo",
+          "/seo/",
+          "/publicidad",
+          "/publicidad/",
+          "/casos",
+          // Legacy
           "/servicios",
           "/servicios/",
           "/pricing",
-          "/projects",
-          "/projects/",
           "/apps",
           "/apps/synclead",
           "/about",

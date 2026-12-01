@@ -37,6 +37,12 @@ export function ContactForm() {
         message: message.trim(),
       })
       setStatus("success")
+      if (typeof window !== "undefined" && typeof (window as Window & { gtag?: Function }).gtag === "function") {
+        ;(window as Window & { gtag: Function }).gtag("event", "contact_form_submit", {
+          event_category: "engagement",
+          needs: selected.join(", "),
+        })
+      }
     } catch {
       setStatus("error")
     }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { MarketingLayout } from "@/components/marketing/marketing-layout"
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld"
 import { waLink } from "@/lib/whatsapp"
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.clickonversion.com"
@@ -68,9 +69,28 @@ const STEPS = [
   },
 ]
 
+const svc = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.clickonversion.com"
+const serviceJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Equipo de IA para empresas",
+  serviceType: "Automatización empresarial con IA",
+  description: "Trabajadores digitales con IA para contabilidad, operaciones, atención por WhatsApp y marketing, con un panel de operaciones y el Informe CEO diario.",
+  provider: { "@type": "Organization", name: "ClicKonversion", url: svc },
+  areaServed: [
+    { "@type": "Country", name: "Venezuela" },
+    { "@type": "Country", name: "Colombia" },
+    { "@type": "Country", name: "Mexico" },
+    { "@type": "Country", name: "Spain" },
+  ],
+  url: `${svc}/automatizacion-con-ia`,
+}
+
 export default function Page() {
   return (
     <MarketingLayout active="ai">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c") }} />
+      <BreadcrumbJsonLd crumbs={[{ name: "Inicio", item: "/" }, { name: "Automatización con IA" }]} />
       {/* Breadcrumb */}
       <nav aria-label="Ruta" style={{ padding: "16px 24px", fontSize: 13, color: "#666" }}>
         <Link href="/" style={{ color: "#FE5C02", textDecoration: "none" }}>

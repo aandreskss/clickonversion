@@ -59,7 +59,7 @@ const jsonLd = {
       "@id": `${siteUrl}/#organization`,
       name: "ClicKonversion",
       url: siteUrl,
-      description: "Agencia de marketing digital desde Valencia, Venezuela. Especializada en SEO, publicidad en Meta y Google Ads, y automatización con agentes de IA para WhatsApp. Ayudamos a negocios de Venezuela, LATAM y España a conseguir más clientes con sistemas de crecimiento que combinan visibilidad, anuncios e inteligencia artificial.",
+      description: "Automatizamos empresas con trabajadores de IA: contabilidad, operaciones, atención por WhatsApp y marketing, con un panel que muestra la ganancia real de cada operación. También ofrecemos SEO técnico, local y on-page, y gestión de Meta Ads y Google Ads para empresas de LATAM y España.",
       logo: { "@type": "ImageObject", url: `${siteUrl}/brand/clickonversion-logo-color.svg` },
       address: {
         "@type": "PostalAddress",
@@ -75,16 +75,17 @@ const jsonLd = {
         { "@type": "Country", name: "United States" },
       ],
       serviceType: [
-        "SEO local", "SEO técnico", "Posicionamiento en Google",
-        "Meta Ads", "Google Ads", "TikTok Ads",
-        "Agentes de IA para WhatsApp", "Automatización de ventas con IA",
-        "WhatsApp Business API", "Configuración de píxel y conversiones",
+        "Automatización con IA para empresas", "Trabajadores de IA", "Panel de operaciones",
+        "SEO técnico", "SEO local", "SEO on-page",
+        "Meta Ads", "Google Ads", "API de conversiones",
+        "Atención por WhatsApp con IA",
       ],
       knowsAbout: [
-        "SEO local Venezuela", "SEO técnico", "Posicionamiento en Google Maps",
+        "Automatización empresarial con IA", "Agentes de IA para empresas",
+        "Panel de operaciones y ganancia real", "Informe CEO por WhatsApp",
+        "SEO técnico", "SEO local Venezuela", "Posicionamiento en Google",
         "Meta Ads LATAM", "Google Ads", "API de conversiones de Meta",
-        "Agentes de IA para WhatsApp", "Automatización con inteligencia artificial",
-        "WhatsApp Business Platform", "CRM para negocios",
+        "WhatsApp Business Platform",
       ],
       founder: {
         "@type": "Person",
@@ -186,6 +187,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               strategy="afterInteractive"
               dangerouslySetInnerHTML={{
                 __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}',{send_page_view:true});`,
+              }}
+            />
+            {/* WhatsApp CTA click tracking — fires before the browser opens wa.me */}
+            <Script
+              id="wa-click-tracker"
+              strategy="afterInteractive"
+              dangerouslySetInnerHTML={{
+                __html: `document.addEventListener('click',function(e){var el=e.target.closest('a[href*="wa.me"]');if(!el||typeof gtag!=='function')return;gtag('event','whatsapp_click',{event_category:'engagement',event_label:el.textContent.trim().slice(0,100),page_location:window.location.href,page_title:document.title});});`,
               }}
             />
           </>

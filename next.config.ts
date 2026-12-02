@@ -63,9 +63,9 @@ const nextConfig: NextConfig = {
       { source: "/servicios/meta-ads",                         destination: "/publicidad/meta-ads",                   permanent: true },
       { source: "/servicios/google-ads",                       destination: "/publicidad/google-ads",                 permanent: true },
       { source: "/servicios/configuracion-api-de-conversiones", destination: "/publicidad/api-de-conversiones",        permanent: true },
-      // /projects → /casos
-      { source: "/projects",          destination: "/casos",              permanent: true },
-      { source: "/projects/:path*",   destination: "/casos",              permanent: true },
+      // /casos → /projects (canonical)
+      { source: "/casos",             destination: "/projects",           permanent: true },
+      { source: "/casos/:path*",      destination: "/projects/:path*",    permanent: true },
     ];
   },
 

@@ -201,7 +201,7 @@ export function Navbar({ active }: NavbarProps) {
   const NAV_ITEMS = [
     { key: "ai",       label: "Automatización con IA", href: "/automatizacion-con-ia" },
     { key: "seo-ads",  label: "SEO y Ads",             href: "/seo" },
-    { key: "casos",    label: "Casos",                  href: "/casos" },
+    { key: "casos",    label: "Casos",                  href: "/projects" },
     { key: "pricing",  label: "Precios",                href: "/pricing" },
     { key: "blog",     label: "Blog",                   href: "/blog" },
     { key: "about",    label: "Nosotros",               href: "/about" },
@@ -277,7 +277,7 @@ export function Navbar({ active }: NavbarProps) {
             <Link href="/seo/local" className="ck-navlink" style={{ fontSize: 16, paddingLeft: 32 }} onClick={() => setOpen(false)}>↳ SEO local</Link>
             <Link href="/publicidad/meta-ads" className="ck-navlink" style={{ fontSize: 16, paddingLeft: 32 }} onClick={() => setOpen(false)}>↳ Meta Ads</Link>
             <Link href="/publicidad/google-ads" className="ck-navlink" style={{ fontSize: 16, paddingLeft: 32 }} onClick={() => setOpen(false)}>↳ Google Ads</Link>
-            <Link href="/casos" className="ck-navlink" aria-current={active === "casos" ? "page" : undefined} onClick={() => setOpen(false)}>Casos</Link>
+            <Link href="/projects" className="ck-navlink" aria-current={active === "casos" ? "page" : undefined} onClick={() => setOpen(false)}>Casos</Link>
             <Link href="/pricing" className="ck-navlink" aria-current={active === "pricing" ? "page" : undefined} onClick={() => setOpen(false)}>Precios</Link>
             <Link href="/blog" className="ck-navlink" aria-current={active === "blog" ? "page" : undefined} onClick={() => setOpen(false)}>Blog</Link>
             <Link href="/about" className="ck-navlink" aria-current={active === "about" ? "page" : undefined} onClick={() => setOpen(false)}>Nosotros</Link>

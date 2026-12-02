@@ -10,6 +10,64 @@ export interface GalleryShot {
 }
 
 export const GALLERY: Record<string, GalleryShot[]> = {
+  "walaky": [
+    {
+      src: "/portfolio/walaky/d1-hero.jpg",
+      label: "Kit cabello graso · hidratación en puntas",
+      device: "desktop",
+      w: 1946,
+      h: 1946,
+    },
+    {
+      src: "/portfolio/walaky/g1-rutina.jpg",
+      label: "Rutina completa del kit",
+      device: "desktop",
+      w: 1946,
+      h: 2433,
+    },
+    {
+      src: "/portfolio/walaky/g2-beneficios.jpg",
+      label: "Beneficios del kit",
+      device: "desktop",
+      w: 1946,
+      h: 1946,
+    },
+    {
+      src: "/portfolio/walaky/g3-exfoliante.jpg",
+      label: "Exfoliante Capilar",
+      device: "desktop",
+      w: 1946,
+      h: 1946,
+    },
+    {
+      src: "/portfolio/walaky/g4-shampoo.jpg",
+      label: "Shampoo Frutal",
+      device: "desktop",
+      w: 1946,
+      h: 1946,
+    },
+    {
+      src: "/portfolio/walaky/g5-tratamiento.jpg",
+      label: "Tratamiento Orgánico",
+      device: "desktop",
+      w: 1946,
+      h: 1946,
+    },
+    {
+      src: "/portfolio/walaky/g6-suero.jpg",
+      label: "Mini Suero Capilar",
+      device: "desktop",
+      w: 1946,
+      h: 1946,
+    },
+    {
+      src: "/portfolio/walaky/m1-hero.jpg",
+      label: "Kit · ambiente",
+      device: "mobile",
+      w: 1500,
+      h: 1000,
+    },
+  ],
   "clickonversion": [
     {
       "src": "/portfolio/clickonversion/d1-hero.webp",

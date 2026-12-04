@@ -3,6 +3,7 @@ import Link from "next/link"
 import { MarketingLayout } from "@/components/marketing/marketing-layout"
 import { CartBar } from "@/components/marketing/cart-bar"
 import { ServiceRows } from "@/components/brand/service-rows"
+import { servicePublicPath } from "@/data/services"
 import { waLink } from "@/lib/whatsapp"
 
 export const metadata: Metadata = {
@@ -217,9 +218,9 @@ export default function ServicesPage() {
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))", gap: 16 }}>
             {[
-              { tag: "[SEO]", bg: "#D6EBFF", href: "/servicios/seo", title: "SEO local, técnico y visibilidad en IA", sub: "Que te encuentren en Google, Maps y ChatGPT" },
-              { tag: "[ADS]", bg: "#FFDCC7", href: "/servicios/meta-ads", title: "Meta Ads, Google Ads y TikTok Ads", sub: "Campañas que llenan tu WhatsApp de mensajes" },
-              { tag: "[IA]",  bg: "#E4DEFF", href: "/servicios/ai-agents", title: "Agentes de IA para WhatsApp", sub: "Responde 24/7, califica leads y cierra ventas" },
+              { tag: "[SEO]", bg: "#D6EBFF", href: "/seo", title: "SEO local, técnico y visibilidad en IA", sub: "Que te encuentren en Google, Maps y ChatGPT" },
+              { tag: "[ADS]", bg: "#FFDCC7", href: "/publicidad/meta-ads", title: "Meta Ads, Google Ads y TikTok Ads", sub: "Campañas que llenan tu WhatsApp de mensajes" },
+              { tag: "[IA]",  bg: "#E4DEFF", href: "/automatizacion-con-ia", title: "Agentes de IA para WhatsApp", sub: "Responde 24/7, califica leads y cierra ventas" },
             ].map((p) => (
               <Link key={p.tag} href={p.href} style={{ background: p.bg, borderRadius: 24, padding: "24px 22px", display: "flex", flexDirection: "column", gap: 12, textDecoration: "none", color: "#010E25", transition: "opacity .2s" }}>
                 <span className="ck-tag" style={{ alignSelf: "flex-start", background: "rgba(255,255,255,.7)" }}>{p.tag}</span>
@@ -265,7 +266,7 @@ export default function ServicesPage() {
                     <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
                       <span className="ck-mono" style={{ fontSize: 12, color: b.dark ? "rgba(255,255,255,.7)" : "#3A4158", marginRight: 4 }}>VER EN DETALLE:</span>
                       {b.details.map((d) => (
-                        <Link key={d.slug} href={`/servicios/${d.slug}`} style={{ fontSize: 15, fontWeight: 600, color: b.dark ? "#FFDCC7" : "#010E25", textUnderlineOffset: 4 }}>{d.label} →</Link>
+                        <Link key={d.slug} href={servicePublicPath(d.slug)} style={{ fontSize: 15, fontWeight: 600, color: b.dark ? "#FFDCC7" : "#010E25", textUnderlineOffset: 4 }}>{d.label} →</Link>
                       ))}
                     </div>
                   )}

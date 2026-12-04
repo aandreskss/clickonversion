@@ -174,8 +174,8 @@ export function WhatsappBusinessPage() {
         wa="Hola, quiero saber si me conviene la API de WhatsApp Business"
         button="¿Me conviene la API?"
         related={[
-          { href: "/servicios/ai-agents", kicker: "¿Quieres responder 24/7?", title: "Mira los agentes de IA para WhatsApp.", bg: "#E4DEFF" },
-          { href: "/servicios/meta-ads", kicker: "¿Quieres más chats?", title: "Mira Meta Ads con anuncios que abren WhatsApp.", bg: "#FFDCC7" },
+          { href: "/automatizacion-con-ia", kicker: "¿Quieres responder 24/7?", title: "Mira los agentes de IA para WhatsApp.", bg: "#E4DEFF" },
+          { href: "/publicidad/meta-ads", kicker: "¿Quieres más chats?", title: "Mira Meta Ads con anuncios que abren WhatsApp.", bg: "#FFDCC7" },
         ]}
       />
     </MarketingLayout>

@@ -188,8 +188,8 @@ export function SeoPage() {
         wa="Hola, quiero que revisen el SEO de mi web"
         button="Revisa mi web"
         related={[
-          { href: "/servicios/local-seo", kicker: "¿Vendes en tu ciudad?", title: "Mira SEO local para aparecer en Google Maps.", bg: "#D3F2E3" },
-          { href: "/servicios/google-ads", kicker: "¿Necesitas resultados ya?", title: "Mira Google Ads mientras el SEO crece.", bg: "#FFDCC7" },
+          { href: "/seo/local", kicker: "¿Vendes en tu ciudad?", title: "Mira SEO local para aparecer en Google Maps.", bg: "#D3F2E3" },
+          { href: "/publicidad/google-ads", kicker: "¿Necesitas resultados ya?", title: "Mira Google Ads mientras el SEO crece.", bg: "#FFDCC7" },
         ]}
       />
     </MarketingLayout>

@@ -112,7 +112,7 @@ export function MetaAdsPage({ canonical, active = "services", parent }: SvcPageO
             <span className="ck-eyebrow" style={{ color: "rgba(255,248,240,.6)" }}>La señal</span>
             <h2>Si Meta no ve tus ventas, no puede encontrarte más compradores.</h2>
             <p>Configuramos el píxel y la API de conversiones para que Meta reciba los leads y las ventas reales, también las que se cierran por WhatsApp.</p>
-            <Link href="/servicios/configuracion-api-de-conversiones" className="sv-link sv-link-lt">Ver configuración de la API de conversiones →</Link>
+            <Link href="/publicidad/api-de-conversiones" className="sv-link sv-link-lt">Ver configuración de la API de conversiones →</Link>
           </article>
           <article className="ma-report">
             <span className="ck-eyebrow">Tu reporte mensual</span>
@@ -181,8 +181,8 @@ export function MetaAdsPage({ canonical, active = "services", parent }: SvcPageO
         wa="Hola, quiero una propuesta de campaña en Meta Ads"
         button="Quiero mi propuesta"
         related={[
-          { href: "/servicios/google-ads", kicker: "¿Te buscan en Google?", title: "Mira Google Ads para captar a quien ya está buscando.", bg: "#D6EBFF" },
-          { href: "/servicios/configuracion-api-de-conversiones", kicker: "¿No confías en tus números?", title: "Mira la configuración del píxel y la API de conversiones.", bg: "#E4DEFF" },
+          { href: "/publicidad/google-ads", kicker: "¿Te buscan en Google?", title: "Mira Google Ads para captar a quien ya está buscando.", bg: "#D6EBFF" },
+          { href: "/publicidad/api-de-conversiones", kicker: "¿No confías en tus números?", title: "Mira la configuración del píxel y la API de conversiones.", bg: "#E4DEFF" },
         ]}
       />
     </MarketingLayout>

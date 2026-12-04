@@ -17,7 +17,7 @@ export interface BlogPost {
   translations?: Partial<Record<"es" | "pt-BR", string>>
   published: boolean
   cover: { bg: string; fg: string; glyph: string }
-  /** `href` overrides the default `/servicios/${slug}` link (e.g. a hub anchor when there is no dedicated page). */
+  /** `href` overrides `servicePublicPath(slug)` (e.g. a hub anchor when there is no dedicated page). */
   relatedService: { slug: string; name: string; desc: string; href?: string }
 }
 
@@ -25,12 +25,12 @@ export const POSTS: BlogPost[] = [
   {
     slug: "api-de-conversiones-meta",
     cat: "TRACKING",
-    title: "API de conversiones de Meta: qué es y cómo configurarla paso a paso",
-    excerpt: "Por qué el píxel solo ya no alcanza, las 3 formas de instalar la API de conversiones, cómo evitar eventos duplicados, qué datos enviar y cómo verificar que todo llega bien.",
+    title: "API de conversiones de Meta (CAPI): qué es y cómo configurarla",
+    excerpt: "Por qué el píxel solo ya no alcanza, las 3 formas de instalar la Conversions API (CAPI) en Meta Ads, cómo evitar eventos duplicados y cómo comprobar que el píxel y la API de conversiones llegan bien.",
     readMin: 11,
     author: "Arnaldo Casadiego",
     date: "2026-11-04",
-    updated: "2026-11-30",
+    updated: "2026-12-04",
     published: true,
     translations: { "pt-BR": "api-de-conversoes-meta" },
     cover: { bg: "#010E25", fg: "#FFFFFF", glyph: "[CAPI]" },

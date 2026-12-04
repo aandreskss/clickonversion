@@ -3,6 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { MarketingLayout } from "@/components/marketing/marketing-layout"
 import { POSTS, getPost, formatDate, type BlogCategory, type BlogPost } from "@/data/blog"
+import { servicePublicPath } from "@/data/services"
 import { ApiConversionesMeta, TOC as TOC_CAPI, FAQS as FAQS_CAPI } from "@/components/brand/articles/api-conversiones-meta"
 import { SeoLocalGoogleMapsIa, TOC as TOC_SEO_LOCAL, FAQS as FAQS_SEO_LOCAL } from "@/components/brand/articles/seo-local-google-maps-ia"
 import { CuantoInvertirMetaAds, TOC as TOC_META_ADS, FAQS as FAQS_META_ADS } from "@/components/brand/articles/cuanto-invertir-meta-ads"
@@ -108,7 +109,7 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post || !article) notFound()
   const { Body, toc, faqs } = article
   const sidebar = CAT_SIDEBAR[post.cat]
-  const serviceHref = post.relatedService.href ?? `/servicios/${post.relatedService.slug}`
+  const serviceHref = post.relatedService.href ?? servicePublicPath(post.relatedService.slug)
   const lang = post.lang ?? "es"
   const ui = UI[lang]
 

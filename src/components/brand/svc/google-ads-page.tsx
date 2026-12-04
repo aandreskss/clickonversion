@@ -124,7 +124,7 @@ export function GoogleAdsPage({ canonical, active = "services", parent }: SvcPag
             <ol className="ga-loop-list">
               {LOOP.map((l) => <li key={l.t}><b>{l.t}</b><span>{l.d}</span></li>)}
             </ol>
-            <p className="sv-fine">Todo se apoya en conversiones bien medidas en Google Ads y GA4. Si no las tienes, las configuramos con la <Link href="/servicios/configuracion-api-de-conversiones">configuración de medición</Link>.</p>
+            <p className="sv-fine">Todo se apoya en conversiones bien medidas en Google Ads y GA4. Si no las tienes, las configuramos con la <Link href="/publicidad/api-de-conversiones">configuración de medición</Link>.</p>
           </div>
         </div>
       </section>
@@ -163,8 +163,8 @@ export function GoogleAdsPage({ canonical, active = "services", parent }: SvcPag
         wa="Hola, quiero saber qué búsquedas atacarían para mi negocio en Google Ads"
         button="Muéstrame las búsquedas"
         related={[
-          { href: "/servicios/meta-ads", kicker: "¿Quieres crear demanda?", title: "Mira Meta Ads para llegar a quien aún no te busca.", bg: "#FFDCC7" },
-          { href: "/servicios/seo", kicker: "¿Quieres tráfico sin pagar por clic?", title: "Mira SEO para posicionarte a largo plazo.", bg: "#D6EBFF" },
+          { href: "/publicidad/meta-ads", kicker: "¿Quieres crear demanda?", title: "Mira Meta Ads para llegar a quien aún no te busca.", bg: "#FFDCC7" },
+          { href: "/seo", kicker: "¿Quieres tráfico sin pagar por clic?", title: "Mira SEO para posicionarte a largo plazo.", bg: "#D6EBFF" },
         ]}
       />
     </MarketingLayout>

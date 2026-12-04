@@ -14,7 +14,7 @@ const INTERNAL_LINKS = [
   "/automatizacion-con-ia/atencion-whatsapp",
   "/automatizacion-con-ia/marketing",
   "/automatizacion-con-ia",
-  "/casos",
+  "/projects",
   "/seo",
   "/publicidad/meta-ads",
 ]

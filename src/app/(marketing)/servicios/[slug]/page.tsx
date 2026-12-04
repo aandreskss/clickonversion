@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react"
 import { MarketingLayout } from "@/components/marketing/marketing-layout"
 import { HomepageCta } from "@/components/sections/homepage-cta"
 import { ServiceFaq } from "@/components/sections/service-faq"
-import { services, getServiceBySlug, getServicesByCategory } from "@/data/services"
+import { services, getServiceBySlug, getServicesByCategory, servicePublicPath } from "@/data/services"
 import { waLink } from "@/lib/whatsapp"
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.clickonversion.com"
@@ -439,7 +439,7 @@ export default async function ServiceSlugPage({ params }: Props) {
                   return (
                     <Link
                       key={rel.slug}
-                      href={`/servicios/${rel.slug}`}
+                      href={servicePublicPath(rel.slug)}
                       style={{
                         display: "flex", flexDirection: "column", gap: 14,
                         padding: "28px 24px", borderRadius: 20,

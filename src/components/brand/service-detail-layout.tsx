@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { MarketingLayout } from "@/components/marketing/marketing-layout"
-import { getServicesByCategory, type ServiceContent } from "@/data/services"
+import { getServicesByCategory, servicePublicPath, type ServiceContent } from "@/data/services"
 import { waLink } from "@/lib/whatsapp"
 
 interface ServiceDetailProps {
@@ -231,7 +231,7 @@ export function ServiceDetailLayout({ slug, icon, accent, content, category }: S
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(260px,100%), 1fr))", gap: 20 }}>
               {related.map((rel) => (
-                <Link key={rel.slug} href={`/servicios/${rel.slug}`} style={{ textDecoration: "none" }}>
+                <Link key={rel.slug} href={servicePublicPath(rel.slug)} style={{ textDecoration: "none" }}>
                   <div style={{ padding: 28, background: "#fff", borderRadius: 24, border: "1.5px solid #ECEDF2", display: "flex", flexDirection: "column", gap: 12, height: "100%", transition: "border-color .2s" }}>
                     <span style={{ fontSize: 28 }}>{rel.icon}</span>
                     <strong style={{ fontSize: 17, color: "#010E25" }}>{rel.es.name}</strong>

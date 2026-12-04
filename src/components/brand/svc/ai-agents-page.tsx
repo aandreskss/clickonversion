@@ -150,7 +150,7 @@ export function AiAgentsPage() {
         wa="Hola, quiero ver cómo respondería un agente de IA en mi negocio"
         button="Muéstrame cómo"
         related={[
-          { href: "/servicios/whatsapp-business", kicker: "¿Aún usas la app de WhatsApp?", title: "Mira la API oficial de WhatsApp Business.", bg: "#D3F2E3" },
+          { href: "/automatizacion-con-ia/atencion-whatsapp", kicker: "¿Aún usas la app de WhatsApp?", title: "Mira la API oficial de WhatsApp Business.", bg: "#D3F2E3" },
           { href: "/servicios/callbell", kicker: "¿Atienden varias personas?", title: "Mira Callbell para tu equipo y tu agente.", bg: "#D6EBFF" },
         ]}
       />

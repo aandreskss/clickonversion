@@ -33,7 +33,7 @@ export function ConversionesMejoradasGoogleAds() {
 
       <h2 id="que-son">¿Qué son las conversiones mejoradas de Google Ads?</h2>
       <p>La etiqueta de conversión de Google funciona con cookies del navegador. Cuando las cookies se bloquean, o cuando alguien hace clic en el celular y compra en la computadora, la conversión se pierde.</p>
-      <p>Las conversiones mejoradas agregan una pieza más: en el momento de la conversión, la etiqueta toma el correo o el teléfono que la persona escribió en tu formulario, los cifra y se los envía a Google. Google los compara con las cuentas en las que la gente inició sesión y recupera conversiones que antes no veía. Con más datos, las <Link href="/servicios/google-ads">campañas de Google Ads</Link> con pujas automáticas optimizan mejor.</p>
+      <p>Las conversiones mejoradas agregan una pieza más: en el momento de la conversión, la etiqueta toma el correo o el teléfono que la persona escribió en tu formulario, los cifra y se los envía a Google. Google los compara con las cuentas en las que la gente inició sesión y recupera conversiones que antes no veía. Con más datos, las <Link href="/publicidad/google-ads">campañas de Google Ads</Link> con pujas automáticas optimizan mejor.</p>
 
       <h2 id="web-leads">Conversiones mejoradas para web y para leads</h2>
       <p>Antes eran dos funciones separadas; hoy Google las maneja con un solo interruptor. Igual conviene entender la diferencia:</p>
@@ -80,7 +80,7 @@ export function ConversionesMejoradasGoogleAds() {
           <h3 style={{ margin: 0, fontSize: 28, color: "#fff" }}>Configuramos conversiones, conversiones mejoradas y GA4 en tu cuenta.</h3>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-          <Link className="ck-btn ck-btn-primary on-dark" href="/servicios/configuracion-api-de-conversiones">Ver el servicio ↗</Link>
+          <Link className="ck-btn ck-btn-primary on-dark" href="/publicidad/api-de-conversiones">Ver el servicio ↗</Link>
           <a className="ck-btn ck-btn-wa" href={waLink("Hola, quiero configurar las conversiones de Google Ads")} target="_blank" rel="noopener noreferrer"><span className="ck-dot" />Preguntar</a>
         </div>
       </div>

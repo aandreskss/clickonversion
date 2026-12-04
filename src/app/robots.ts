@@ -16,7 +16,7 @@ export default function robots(): MetadataRoute.Robots {
           "/seo/",
           "/publicidad",
           "/publicidad/",
-          "/casos",
+          "/projects",
           // Legacy
           "/servicios",
           "/servicios/",

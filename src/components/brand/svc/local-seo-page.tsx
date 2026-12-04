@@ -158,7 +158,7 @@ export function LocalSeoPage({ canonical, active = "services", parent }: SvcPage
             { name: "SEO local", price: "$180", unit: "pago único", note: "1 ubicación", features: ["Optimización completa del Perfil de Empresa", "Categorías, servicios y fotos", "Datos consistentes en directorios", "Sistema de reseñas con QR y WhatsApp"], featured: true, wa: "Hola, quiero el servicio de SEO local de $180" },
             { name: "Multi-ubicación", price: "A cotizar", note: "2 o más sucursales", features: ["Un perfil verificado por sucursal", "Página local en tu web por ubicación", "Seguimiento de posiciones en el mapa", "Reporte por sucursal"], wa: "Hola, tengo varias sucursales y quiero cotizar SEO local", cta: "Cotizar" },
           ]} />
-          <p className="sv-fine">¿Quieres mantenerlo activo cada mes? Súmalo al plan de <Link href="/servicios/seo">SEO mensual</Link> o a un paquete en <Link href="/pricing">precios</Link>.</p>
+          <p className="sv-fine">¿Quieres mantenerlo activo cada mes? Súmalo al plan de <Link href="/seo">SEO mensual</Link> o a un paquete en <Link href="/pricing">precios</Link>.</p>
         </div>
       </section>
 
@@ -182,8 +182,8 @@ export function LocalSeoPage({ canonical, active = "services", parent }: SvcPage
         wa="Hola, quiero saber cómo está mi negocio en Google Maps"
         button="Revisa mi negocio"
         related={[
-          { href: "/servicios/seo", kicker: "¿Vendes a todo el país?", title: "Mira SEO para posicionar tu web en Google.", bg: "#D6EBFF" },
-          { href: "/servicios/whatsapp-business", kicker: "¿Te escriben por WhatsApp?", title: "Mira WhatsApp Business API para atender mejor.", bg: "#FFDCC7" },
+          { href: "/seo", kicker: "¿Vendes a todo el país?", title: "Mira SEO para posicionar tu web en Google.", bg: "#D6EBFF" },
+          { href: "/automatizacion-con-ia/atencion-whatsapp", kicker: "¿Te escriben por WhatsApp?", title: "Mira WhatsApp Business API para atender mejor.", bg: "#FFDCC7" },
         ]}
       />
     </MarketingLayout>

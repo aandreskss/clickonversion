@@ -1899,6 +1899,27 @@ export function getServicesByCategory(category: ServiceCategory): Service[] {
   return services.filter((s) => s.category === category)
 }
 
+/**
+ * Slugs whose `/servicios/:slug` URL permanently redirects to a pillar page.
+ * The redirect itself lives in `next.config.ts`; this map is only for links and the sitemap.
+ */
+export const SERVICE_CANONICAL_PATH: Record<string, string> = {
+  seo: "/seo",
+  "local-seo": "/seo/local",
+  "meta-ads": "/publicidad/meta-ads",
+  "google-ads": "/publicidad/google-ads",
+  "configuracion-api-de-conversiones": "/publicidad/api-de-conversiones",
+  "ai-agents": "/automatizacion-con-ia",
+  "whatsapp-business": "/automatizacion-con-ia/atencion-whatsapp",
+}
+
+export const REDIRECTED_SERVICE_SLUGS = new Set(Object.keys(SERVICE_CANONICAL_PATH))
+
+/** Public path for a service: the pillar URL when `/servicios/:slug` redirects. */
+export function servicePublicPath(slug: string): string {
+  return SERVICE_CANONICAL_PATH[slug] ?? `/servicios/${slug}`
+}
+
 export const serviceCategories = {
   seo: { label: "SEO", labelEs: "SEO", accent: "mint" as const },
   "paid-media": { label: "Paid Media", labelEs: "Paid Media", accent: "warm" as const },

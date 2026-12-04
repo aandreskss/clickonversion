@@ -142,7 +142,7 @@ export function CapiPage({ canonical, active = "services", parent }: SvcPageOver
           <div className="sv-faq-side">
             <span className="ck-eyebrow">Preguntas frecuentes</span>
             <h2>Sobre píxeles, eventos y la API.</h2>
-            <Link href="/blog/api-de-conversiones-meta" className="sv-link">Lee: qué es la API de conversiones de Meta →</Link>
+            <Link href="/blog/api-de-conversiones-meta" className="sv-link">Guía: qué es la API de conversiones de Meta (CAPI) y cómo configurarla →</Link>
             <Link href="/blog/pixel-de-tiktok" className="sv-link">Lee: cómo instalar el píxel de TikTok →</Link>
             <a className="ck-btn ck-btn-wa" href={waLink("Hola, tengo una pregunta sobre la API de conversiones")} target="_blank" rel="noopener noreferrer"><span className="ck-dot" />Pregúntanos</a>
           </div>
@@ -157,8 +157,8 @@ export function CapiPage({ canonical, active = "services", parent }: SvcPageOver
         wa="Hola, quiero saber qué eventos de mi web están llegando a Meta"
         button="Revisa mis eventos"
         related={[
-          { href: "/servicios/meta-ads", kicker: "¿Ya mides bien?", title: "Mira Meta Ads para aprovechar esa señal.", bg: "#FFDCC7" },
-          { href: "/servicios/google-ads", kicker: "¿Pautas en Google?", title: "Mira Google Ads con conversiones bien medidas.", bg: "#D6EBFF" },
+          { href: "/publicidad/meta-ads", kicker: "¿Ya mides bien?", title: "Mira Meta Ads para aprovechar esa señal.", bg: "#FFDCC7" },
+          { href: "/publicidad/google-ads", kicker: "¿Pautas en Google?", title: "Mira Google Ads con conversiones bien medidas.", bg: "#D6EBFF" },
         ]}
       />
     </MarketingLayout>

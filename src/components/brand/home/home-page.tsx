@@ -268,7 +268,7 @@ export function HomePage() {
             <div className="hm-case-txt">
               <span className="ck-tag" style={{ background: "#fff" }}>[LOGÍSTICA · REPÚBLICA DOMINICANA]</span>
               <p>Agente de carga con operaciones en múltiples países. Automatizamos el seguimiento de embarques, la cobranza y la atención a importadores por WhatsApp.</p>
-              <Link className="ck-btn ck-btn-dark" href="/casos">Ver el caso completo →</Link>
+              <Link className="ck-btn ck-btn-dark" href="/projects">Ver el caso completo →</Link>
             </div>
             <div className="hm-case-metrics">
               {[
@@ -315,6 +315,10 @@ export function HomePage() {
             <div>
               <span className="ck-eyebrow">08 · Servicio 2</span>
               <h2>¿Necesitas más clientes primero? <span className="hm-or-deep">SEO y anuncios que llevan a WhatsApp.</span></h2>
+              <p style={{ margin: 0, maxWidth: 640, fontSize: 17, color: "#010E25" }}>
+                Si el píxel no registra todas las ventas de tus anuncios, lee{" "}
+                <Link href="/blog/api-de-conversiones-meta" style={{ color: "#C94400", fontWeight: 700 }}>qué es la API de conversiones de Meta (CAPI) y cómo configurarla</Link>.
+              </p>
             </div>
             <div className="hm-sky-btns">
               <Link className="ck-btn ck-btn-dark" href="/seo">SEO →</Link>

@@ -3,10 +3,10 @@ import { waLink } from "@/lib/whatsapp"
 
 export const TOC = [
   { id: "resumen", label: "En resumen" },
-  { id: "que-es", label: "¿Qué es la API de conversiones?" },
+  { id: "que-es", label: "¿Qué es la CAPI?" },
   { id: "por-que", label: "¿Por qué el píxel ya no basta?" },
-  { id: "diferencias", label: "Píxel vs. API: diferencias" },
-  { id: "formas", label: "3 formas de instalarla" },
+  { id: "diferencias", label: "Píxel y API de conversiones" },
+  { id: "formas", label: "CAPI en Meta Ads" },
   { id: "paso-a-paso", label: "Cómo configurarla paso a paso" },
   { id: "duplicados", label: "Cómo evitar eventos duplicados" },
   { id: "calidad", label: "Qué datos enviar (calidad de coincidencia)" },
@@ -61,8 +61,8 @@ export function ApiConversionesMeta() {
       </div>
       <p lang="pt-BR" style={{ fontSize: 15, color: "#5A6178" }}>🇧🇷 <Link href="/blog/api-de-conversoes-meta">Leia este guia em português</Link></p>
 
-      <h2 id="que-es">¿Qué es la API de conversiones de Meta?</h2>
-      <p>La API de conversiones (en inglés, <em>Conversions API</em> o CAPI) es una conexión directa entre tu servidor, tu tienda o tu CRM y Meta. Cada vez que pasa algo importante en tu negocio, como una compra, un registro o un lead, tu sistema le avisa a Meta sin depender del navegador del cliente.</p>
+      <h2 id="que-es">¿Qué es la API de conversiones de Meta (CAPI)?</h2>
+      <p>La API de conversiones (en inglés, <em>Conversions API</em>, o CAPI de Meta Ads) es una conexión directa entre tu servidor, tu tienda o tu CRM y Meta. El píxel y la API de conversiones envían el mismo evento, uno desde el navegador y el otro desde el servidor. Cada vez que pasa algo importante en tu negocio, como una compra, un registro o un lead, tu sistema le avisa a Meta sin depender solo del navegador del cliente.</p>
       <p>Con esos datos, Meta puede atribuir mejor tus resultados a cada anuncio y optimizar las campañas para encontrar a más personas parecidas a las que sí compran.</p>
 
       <h2 id="por-que">¿Por qué el píxel ya no basta?</h2>
@@ -74,9 +74,9 @@ export function ApiConversionesMeta() {
         <li>Personas que cierran la página antes de que cargue el píxel.</li>
       </ul>
       <p>Cada evento perdido es una venta que tus anuncios no ven. Y si no la ven, no aprenden de ella.</p>
-      <p>Por eso, cuando gestionamos <Link href="/servicios/meta-ads">campañas de Meta Ads</Link>, el píxel y la API de conversiones se configuran antes de invertir el primer dólar. Lo mismo pasa en <Link href="/servicios/google-ads">Google Ads</Link>: sin el seguimiento de conversiones bien hecho, el algoritmo optimiza a ciegas.</p>
+      <p>Por eso, cuando gestionamos <Link href="/publicidad/meta-ads">campañas de Meta Ads</Link>, el píxel y la API de conversiones se configuran antes de invertir el primer dólar. Lo mismo pasa en <Link href="/publicidad/google-ads">Google Ads</Link>: sin el seguimiento de conversiones bien hecho, el algoritmo optimiza a ciegas.</p>
 
-      <h2 id="diferencias">Píxel vs. API de conversiones: diferencias</h2>
+      <h2 id="diferencias">Píxel y API de conversiones: diferencias</h2>
       <div style={{ marginTop: 22, overflowX: "auto", border: "1.5px solid #010E25", borderRadius: 22, background: "#fff" }}>
         <table style={{ width: "100%", minWidth: 520, borderCollapse: "collapse", fontSize: 16 }}>
           <thead><tr style={{ background: "#010E25", color: "#fff", textAlign: "left" }}><th scope="col" style={{ padding: "14px 18px" }} /><th scope="col" style={{ padding: "14px 18px", fontWeight: 600 }}>Píxel</th><th scope="col" style={{ padding: "14px 18px", fontWeight: 600 }}>API de conversiones</th></tr></thead>
@@ -92,7 +92,7 @@ export function ApiConversionesMeta() {
         </table>
       </div>
 
-      <h2 id="formas">3 formas de instalar la API de conversiones</h2>
+      <h2 id="formas">3 formas de instalar la CAPI en Meta Ads</h2>
       <p>No todas las empresas necesitan un programador. Según dónde esté tu web, hay tres caminos:</p>
       <div style={{ marginTop: 22, overflowX: "auto", border: "1.5px solid #010E25", borderRadius: 22, background: "#fff" }}>
         <table style={{ width: "100%", minWidth: 600, borderCollapse: "collapse", fontSize: 15 }}>
@@ -167,7 +167,7 @@ export function ApiConversionesMeta() {
           <h3 style={{ margin: 0, fontSize: 28, color: "#fff" }}>Lo configuramos por ti: píxel, API, deduplicación y prueba.</h3>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-          <Link className="ck-btn ck-btn-primary on-dark" href="/servicios/configuracion-api-de-conversiones">Ver el servicio ↗</Link>
+          <Link className="ck-btn ck-btn-primary on-dark" href="/publicidad/api-de-conversiones">Ver el servicio ↗</Link>
           <a className="ck-btn ck-btn-wa" href={waLink("Hola, quiero configurar la API de conversiones")} target="_blank" rel="noopener noreferrer"><span className="ck-dot" />Preguntar</a>
         </div>
       </div>

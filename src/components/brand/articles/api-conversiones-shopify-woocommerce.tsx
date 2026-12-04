@@ -88,7 +88,7 @@ export function ApiConversionesShopifyWoocommerce() {
           <h3 style={{ margin: 0, fontSize: 28, color: "#fff" }}>Revisamos tu tienda, limpiamos píxeles y dejamos la API bien conectada.</h3>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-          <Link className="ck-btn ck-btn-primary on-dark" href="/servicios/configuracion-api-de-conversiones">Ver el servicio ↗</Link>
+          <Link className="ck-btn ck-btn-primary on-dark" href="/publicidad/api-de-conversiones">Ver el servicio ↗</Link>
           <a className="ck-btn ck-btn-wa" href={waLink("Hola, quiero revisar la API de conversiones de mi tienda")} target="_blank" rel="noopener noreferrer"><span className="ck-dot" />Preguntar</a>
         </div>
       </div>

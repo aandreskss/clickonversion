@@ -167,7 +167,7 @@ export function ApiDeConversoesMeta() {
           <h3 style={{ margin: 0, fontSize: 28, color: "#fff" }}>Nós configuramos para você: pixel, API, desduplicação e teste.</h3>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-          <Link className="ck-btn ck-btn-primary on-dark" href="/servicios/configuracion-api-de-conversiones">Ver o serviço ↗</Link>
+          <Link className="ck-btn ck-btn-primary on-dark" href="/publicidad/api-de-conversiones">Ver o serviço ↗</Link>
           <a className="ck-btn ck-btn-wa" href={waLink("Olá, quero configurar a API de Conversões da Meta")} target="_blank" rel="noopener noreferrer"><span className="ck-dot" />Perguntar</a>
         </div>
       </div>

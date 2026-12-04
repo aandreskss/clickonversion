@@ -191,7 +191,7 @@ export default async function BlogPostPage({ params }: Props) {
 
       <div lang={lang} className="ck-wrap" style={{ paddingBottom: 96, display: "flex", flexWrap: "wrap", gap: 56, alignItems: "flex-start" }}>
         {/* SIDEBAR */}
-        <aside aria-label={ui.asideLabel} style={{ flex: "1 1 240px", minWidth: 0, position: "sticky", top: 110, display: "flex", flexDirection: "column", gap: 20 }}>
+        <aside aria-label={ui.asideLabel} className="ck-blog-aside" style={{ flex: "1 1 240px", minWidth: 0, display: "flex", flexDirection: "column", gap: 20 }}>
           <nav className="ck-toc" aria-label={ui.tocLabel} style={{ background: "#fff", border: "1.5px solid rgba(1,14,37,.12)", borderRadius: 22, padding: 16 }}>
             <span className="ck-eyebrow" style={{ display: "block", padding: "4px 12px 10px" }}>{ui.toc}</span>
             {toc.map((t) => <a key={t.id} href={`#${t.id}`}>{t.label}</a>)}

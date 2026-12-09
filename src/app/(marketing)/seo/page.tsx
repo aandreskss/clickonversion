@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { MarketingLayout } from "@/components/marketing/marketing-layout"
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld"
+import { FaqJsonLd, SeoFaq, SeoProse, SeoRelated, SeoSteps, type FaqItem } from "@/components/seo/landing-sections"
 import { waLink } from "@/lib/whatsapp"
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.clickonversion.com"
@@ -62,10 +63,34 @@ const serviceJsonLd = {
   url: `${svc}/seo`,
 }
 
+const SEO_FAQ: FaqItem[] = [
+  {
+    q: "¿Por dónde empiezan?",
+    a: "Por una revisión del sitio y, si vendes en una ciudad, del Perfil de Empresa. De ahí se ve qué pilar está frenando: la base técnica, el contenido de las páginas o la ficha local. No arrancamos publicando artículos si Google todavía no puede leer la web.",
+  },
+  {
+    q: "¿Cuánto tarda en notarse?",
+    a: "Las correcciones técnicas se notan cuando Google vuelve a rastrear e indexar mejor el sitio. El tráfico que viene del contenido se construye después, entre el tercer y el sexto mes, cuando las páginas nuevas ganan posiciones. No es un anuncio: no hay un interruptor.",
+  },
+  {
+    q: "¿El SEO incluye anuncios?",
+    a: "No. Meta Ads, Google Ads y la medición de campañas son otro trabajo. El SEO trabaja las visitas que no pagas por clic. Si además inviertes en anuncios, la medición se configura aparte para que la campaña aprenda de lo que de verdad pasa.",
+  },
+  {
+    q: "¿Atienden solo en Venezuela?",
+    a: "El equipo está en Venezuela y el trabajo es remoto. Atendemos negocios de Venezuela, del resto de LATAM y de España. La investigación de búsquedas distingue cómo se nombra el servicio en cada mercado.",
+  },
+  {
+    q: "¿Qué se recibe si el trabajo es continuo?",
+    a: "Un reporte en lenguaje claro: clics, impresiones, posición promedio y qué se hizo en el periodo. Sin métricas de vanidad. La prioridad del mes siguiente sale de ese reporte, no de una lista fija.",
+  },
+]
+
 export default function Page() {
   return (
     <MarketingLayout active="seo-ads">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c") }} />
+      <FaqJsonLd items={SEO_FAQ} />
       <BreadcrumbJsonLd crumbs={[{ name: "Inicio", item: "/" }, { name: "SEO" }]} />
       {/* Breadcrumb */}
       <nav aria-label="Ruta" style={{ padding: "16px 24px", fontSize: 13, color: "#666" }}>
@@ -167,6 +192,51 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <SeoProse
+        title="Para quién es"
+        paragraphs={[
+          "Es para negocios que quieren que Google sea una fuente de visitas, no solo un lugar donde pagar por cada clic. Sirve si ya tienes web, o si la estás por publicar, y necesitas que alguien ordene la base técnica, las páginas y —cuando vendes en una zona— la ficha de Google.",
+          "No es un paquete de artículos sueltos ni una lista de enlaces. Los tres pilares se miran juntos porque, si falla uno, los otros no alcanzan: una página bien escrita en un sitio que no se indexa no aparece, y un Perfil de Empresa completo no compensa una web que no explica el servicio.",
+        ]}
+      />
+
+      <SeoSteps
+        title="Cómo se trabaja"
+        intro="El primer entregable es un diagnóstico. A partir de ahí se decide qué pilar entra primero y qué puede esperar."
+        steps={[
+          { title: "Diagnóstico", body: "Revisamos el sitio (rastreo, indexación, velocidad, títulos y contenido duplicado) y, si aplica, el Perfil de Empresa. Te decimos qué está frenando la visibilidad." },
+          { title: "Base técnica", body: "Corregimos lo que impide que Google lea e indexe: sitemap, robots, canónicas, arquitectura y datos estructurados. El detalle está en SEO técnico." },
+          { title: "Páginas y búsquedas", body: "Ajustamos las URLs que deberían traer clientes y, solo si hace falta, proponemos artículos. Cada página responde una búsqueda y lleva a un siguiente paso." },
+          { title: "Local, si vendes cerca", body: "Completamos el Perfil de Empresa, ordenamos nombre, dirección y teléfono, y dejamos un sistema para pedir reseñas a clientes reales. Sin reseñas compradas." },
+          { title: "Reporte", body: "Si el trabajo sigue mes a mes, recibes clics, impresiones, posición promedio y lo que se hizo. La siguiente prioridad sale de ahí." },
+        ]}
+      />
+
+      <SeoProse
+        title="Qué se entrega"
+        tone="white"
+        paragraphs={[
+          "En la revisión inicial: una lista priorizada de qué corregir primero y por qué, en el sitio y, si corresponde, en el perfil. No es un documento genérico de buenas prácticas.",
+          "En la ejecución: correcciones técnicas o las indicaciones para quien desarrolla la web, páginas ajustadas a las búsquedas que importan y, en el local, el perfil completo con categorías, servicios y un modo de pedir reseñas.",
+          <>Los anuncios no forman parte de este servicio. Si quieres ver cómo pensar una inversión en Meta, está la guía <Link href="/blog/cuanto-invertir-meta-ads">cuánto invertir en Meta Ads</Link>. Para hablar del SEO, escribe desde <Link href="/about">la página del estudio</Link> o mira cómo se arma un plan en <Link href="/pricing">precios</Link>.</>,
+        ]}
+      />
+
+      <SeoFaq title="Preguntas frecuentes" items={SEO_FAQ} />
+
+      <SeoRelated
+        title="Sigue por aquí"
+        links={[
+          { href: "/seo/tecnico", label: "SEO técnico" },
+          { href: "/seo/local", label: "SEO local" },
+          { href: "/seo/on-page", label: "SEO on-page y contenido" },
+          { href: "/blog/seo-tecnico-errores", label: "Errores de SEO técnico que frenan una web" },
+          { href: "/blog/seo-local-google-maps-ia", label: "SEO local en Google Maps y en respuestas de IA" },
+          { href: "/projects", label: "Proyectos del estudio" },
+          { href: "/about", label: "El estudio" },
+        ]}
+      />
 
       {/* CTA */}
       <section style={{ background: "#010E25", padding: "72px 24px", textAlign: "center" }}>

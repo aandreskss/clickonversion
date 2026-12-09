@@ -1,10 +1,8 @@
-import type { Metadata, Viewport } from "next"
 import { Inter, Plus_Jakarta_Sans, Instrument_Serif, JetBrains_Mono, Outfit, Caveat } from "next/font/google"
 import Script from "next/script"
 import { CartProvider } from "@/components/shop/cart-provider"
 import { Providers } from "@/components/providers"
-import "./globals.css"
-import "./brand.css"
+import type { HtmlLang } from "@/lib/html-lang"
 
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" })
 
@@ -45,8 +43,7 @@ const caveat = Caveat({
   weight: ["500", "700"],
 })
 
-const siteUrl   = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.clickonversion.com"
-const gscVerify = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.clickonversion.com"
 // Validate GA ID format to prevent injection via env var
 const rawGaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? ""
 const gaId = /^G-[A-Z0-9]{4,12}$/.test(rawGaId) ? rawGaId : undefined
@@ -113,67 +110,24 @@ const jsonLd = {
   ],
 }
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: "ClicKonversion — Agencia de marketing digital para LATAM y el mundo",
-    template: "%s | ClicKonversion",
-  },
-  description:
-    "Agencia de marketing digital desde Venezuela. SEO local y técnico, Meta Ads y Google Ads, agentes de IA para WhatsApp. Atendemos Venezuela, LATAM y España.",
-  keywords: [
-    "agencia marketing digital Venezuela",
-    "SEO local Venezuela",
-    "Meta Ads LATAM",
-    "Google Ads Venezuela",
-    "agentes IA WhatsApp",
-    "automatización WhatsApp negocios",
-    "WhatsApp Business API",
-    "SEO técnico",
-    "marketing digital LATAM",
-  ],
-  authors: [{ name: "ClicKonversion" }],
-  creator: "ClicKonversion",
-  openGraph: {
-    type: "website",
-    locale: "es_419",
-    url: siteUrl,
-    siteName: "ClicKonversion",
-    title: "ClicKonversion — Agencia de marketing digital para LATAM y el mundo",
-    description:
-      "SEO, Meta Ads y Google Ads, agentes de IA para WhatsApp. Un equipo desde Venezuela que atiende LATAM y España. Hablas con nosotros, no con un ticket.",
-    images: [{ url: `${siteUrl}/opengraph-image`, width: 1200, height: 630, alt: "ClicKonversion — Agencia de marketing digital para LATAM" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "ClicKonversion — Agencia de marketing digital para LATAM y el mundo",
-    description: "SEO, Meta Ads, Google Ads y agentes de IA para WhatsApp. Desde Venezuela para LATAM y España.",
-    images: [`${siteUrl}/opengraph-image`],
-  },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
-  ...(gscVerify ? { verification: { google: gscVerify } } : {}),
-}
+const fontClass = `${inter.variable} ${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${outfit.variable} ${caveat.variable}`
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  themeColor: "#010E25",
-}
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+/**
+ * The `<html>` document. `lang` comes from the root layout of the route:
+ * Spanish for the site, pt-BR for articles whose `lang` is Portuguese.
+ */
+export function DocumentShell({ lang, children }: { lang: HtmlLang; children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${inter.variable} ${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${outfit.variable} ${caveat.variable}`}>
-      <head>
+    <html lang={lang} className={fontClass}>
+      <body style={{ fontFamily: "var(--font-inter, var(--font-sans))" }}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
-      </head>
-      <body style={{ fontFamily: "var(--font-inter, var(--font-sans))" }}>
         <Providers>
-        <CartProvider>
-        {children}
-        </CartProvider>
+          <CartProvider>
+            {children}
+          </CartProvider>
         </Providers>
 
         {gaId && (

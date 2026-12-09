@@ -39,6 +39,8 @@ export default function robots(): MetadataRoute.Robots {
           "/checkout/",
           "/book/",
           "/catalog/",
+          // Internal render path for Portuguese articles. The public URL is /blog/:slug.
+          "/pt-br/",
         ],
       },
     ],

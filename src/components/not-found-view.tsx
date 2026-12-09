@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { Logo } from "@/components/ui/logo"
 
-export default function NotFound() {
+export function NotFoundView() {
   return (
     <div className="min-h-screen bg-[#0B0D0F] flex items-center justify-center px-4">
       <div className="text-center">

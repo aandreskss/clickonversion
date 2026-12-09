@@ -24,6 +24,10 @@ const CSP = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  experimental: {
+    // Unmatched URLs have no single root layout (Spanish and pt-BR documents are separate).
+    globalNotFound: true,
+  },
 
   async headers() {
     return [
